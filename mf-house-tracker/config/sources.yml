@@ -1,0 +1,56 @@
+# Monthly portfolio disclosure sources, one block per AMC.
+#
+# `url` should point at the machine-readable monthly portfolio workbook.
+# SEBI requires publication by the 10th of the following month, so a run on
+# the 12th is a safe cadence.
+#
+# `adapter` is optional. Omit it to use the heuristic base adapter, which
+# handles the common SEBI-prescribed layout. Name a class from
+# src/mfht/adapters/registry.py when an AMC needs special handling.
+#
+# `{yyyy}` / `{mm}` / `{mon}` / `{month}` are substituted at fetch time.
+
+defaults:
+  top_n_amcs: 10          # 10 AMCs are >80% of industry AUM
+  watchlist_floor_pct: 7.0
+  user_agent: "mf-house-tracker/0.1 (+https://github.com/YOUR_USER/mf-house-tracker)"
+
+amcs:
+  - name: SBI Mutual Fund
+    portfolio_page: https://www.sbimf.com/statutory-disclosure/portfolio
+    url: null
+  - name: ICICI Prudential Mutual Fund
+    portfolio_page: https://www.icicipruamc.com/downloads/portfolio-disclosure
+    url: null
+  - name: HDFC Mutual Fund
+    portfolio_page: https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio
+    url: null
+  - name: Nippon India Mutual Fund
+    portfolio_page: https://mf.nipponindiaim.com/investor-service/downloads/portfolio
+    url: null
+  - name: Kotak Mahindra Mutual Fund
+    portfolio_page: https://www.kotakmf.com/Information/forms-and-downloads
+    url: null
+  - name: Aditya Birla Sun Life Mutual Fund
+    portfolio_page: https://mutualfund.adityabirlacapital.com/forms-and-downloads
+    url: null
+  - name: UTI Mutual Fund
+    portfolio_page: https://www.utimf.com/forms-and-downloads
+    url: null
+  - name: Axis Mutual Fund
+    portfolio_page: https://www.axismf.com/statutory-disclosures
+    url: null
+  - name: DSP Mutual Fund
+    portfolio_page: https://www.dspim.com/mandatory-disclosures
+    url: null
+  - name: Tata Mutual Fund
+    portfolio_page: https://www.tatamutualfund.com/statutory-disclosure
+    url: null
+
+# Aggregator that already does AMC-level roll-up (value, not % of capital).
+# Useful for cross-checking our numbers.
+cross_check:
+  - name: RightAdvise AMC pages
+    url: https://rightadvise.com/amc/{amc-slug}
+    provides: combined value per stock across schemes
+    lacks: shares-outstanding denominator

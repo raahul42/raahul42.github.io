@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MF House Tracker — fund-house holdings & the 10% cap</title>
+<meta name="description" content="Which Indian mutual fund houses are close to the SEBI 10% voting-capital cap, aggregated across all their schemes. Plus AUM by fund house and top funds by category.">
+<meta property="og:title" content="MF House Tracker">
+<meta property="og:description" content="Fund-house level mutual fund holdings and how close each AMC is to the SEBI 10% cap.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9889;</text></svg>">
+<style>
+  /* Ink-and-paper palette, matching raahul42.github.io/retro.css.
+     Variable names mirror the host site (--bg, --text, --accent, --card-*). */
+  :root,
+  html[data-theme="light"]{
+    --bg:#ddb882; --bg-surface:#cfa06e;
+    --text:#1c0f00; --text-muted:#543b1e;
+    --accent:#8b1a1a; --accent-2:#5c4a1e;
+    --card-bg:rgba(28,15,0,.04); --card-border:rgba(28,15,0,.16);
+    --card-border-hover:rgba(28,15,0,.36);
+    --panel:rgba(28,15,0,.035); --p2:rgba(28,15,0,.07); --line:rgba(28,15,0,.16);
+    --faint:rgba(84,59,30,.65);
+    --red:#8b1a1a; --amber:#8a5a00; --green:#3d5c1e; --purple:#5c3a6e; --blue:#2a4d6e;
+    --redbg:rgba(139,26,26,.10); --amberbg:rgba(138,90,0,.11);
+    --greenbg:rgba(61,92,30,.11); --purplebg:rgba(92,58,110,.10); --bluebg:rgba(42,77,110,.10);
+    --serif:'Crimson Text',Georgia,serif;
+    --display:'IM Fell English',Georgia,serif;
+    --mono:'Special Elite',ui-monospace,Menlo,monospace;
+  }
+  html[data-theme="dark"]{
+    --bg:#1c1409; --bg-surface:#251b0e;
+    --text:#e8dfc8; --text-muted:#a89070;
+    --accent:#c47a2c; --accent-2:#8b6914;
+    --card-bg:rgba(232,223,200,.04); --card-border:rgba(232,223,200,.12);
+    --card-border-hover:rgba(232,223,200,.25);
+    --panel:rgba(232,223,200,.035); --p2:rgba(232,223,200,.07); --line:rgba(232,223,200,.12);
+    --faint:rgba(168,144,112,.7);
+    --red:#e07a5f; --amber:#c47a2c; --green:#9aae63; --purple:#b08cc4; --blue:#7fa3c4;
+    --redbg:rgba(224,122,95,.14); --amberbg:rgba(196,122,44,.14);
+    --greenbg:rgba(154,174,99,.13); --purplebg:rgba(176,140,196,.13); --bluebg:rgba(127,163,196,.12);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:15px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  .topbar{border-bottom:1px solid var(--line);padding:13px 0;font-size:13px}
+  .topbar .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar a{color:var(--text-muted);text-decoration:none;font-family:var(--mono);font-size:11.5px;letter-spacing:.4px}
+  .topbar a:hover{color:var(--text)}
+  .topbar .sp{flex:1}
+  #themeBtn{background:none;border:1px solid var(--card-border);color:var(--text-muted);
+    border-radius:2px;padding:3px 12px;cursor:pointer;
+    font-family:var(--mono);font-size:11px;letter-spacing:.5px}
+  #themeBtn:hover{color:var(--text)}
+
+  header{padding:38px 0 8px}
+  h1{font-family:var(--display);font-style:italic;font-weight:400;
+    font-size:clamp(38px,7vw,58px);margin:0;letter-spacing:-1px;line-height:1.1}
+  .tag{color:var(--text-muted);font-family:var(--serif);font-size:19px;
+    line-height:1.75;margin:12px 0 0;max-width:62ch}
+  .tag b{color:var(--text);font-weight:600}
+  .meta{color:var(--faint);font-size:11.5px;margin:16px 0 0;font-family:var(--mono);letter-spacing:.4px}
+  .meta b{color:var(--text-muted);font-weight:600}
+
+  .banner{border-radius:4px;padding:12px 15px;margin:20px 0 0;font-size:13.5px;
+    background:var(--amberbg);border:1px solid var(--amber);color:var(--amber)}
+  .banner.hide{display:none}
+  .banner b{font-weight:700}
+
+  nav.tabs{display:flex;gap:2px;flex-wrap:wrap;margin:26px 0 22px;
+    border-bottom:1px solid var(--line)}
+  nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;
+    color:var(--text-muted);padding:9px 14px;font:inherit;font-size:14px;cursor:pointer;
+    margin-bottom:-1px}
+  nav.tabs button:hover{color:var(--text)}
+  nav.tabs button.on{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
+  .tab{display:none} .tab.on{display:block}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin-bottom:20px}
+  .card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:4px;padding:13px 15px}
+  .card .l{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;
+    letter-spacing:1.1px;color:var(--faint)}
+  .card .v{font-size:24px;font-weight:680;margin:6px 0 3px;letter-spacing:-.7px}
+  .card .n{font-size:11.5px;color:var(--text-muted);line-height:1.45}
+
+  .lede{color:var(--text-muted);font-family:var(--serif);font-size:16.5px;line-height:1.7;margin:0 0 16px;max-width:88ch}
+  .lede em{color:var(--text);font-style:italic}
+
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+  input,select{background:var(--card-bg);border:1px solid var(--card-border);color:var(--text);
+    padding:7px 11px;border-radius:3px;font:inherit;font-size:13.5px}
+  input{min-width:240px}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  label.chk{font-size:13px;color:var(--text-muted);display:flex;align-items:center;gap:6px;cursor:pointer}
+
+  .panel{background:var(--card-bg);border:1px solid var(--card-border);border-radius:4px;overflow:hidden}
+  .scroll{max-height:620px;overflow:auto}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:var(--faint);font-family:var(--mono);font-size:10px;text-transform:uppercase;
+    letter-spacing:1px;cursor:pointer;user-select:none;background:var(--bg-surface);
+    position:sticky;top:0;z-index:1}
+  th:hover{color:var(--text)}
+  th.l,td.l{text-align:left;white-space:normal}
+  tbody tr:hover{background:var(--p2)}
+  tbody tr:last-child td{border-bottom:0}
+  td .sym{color:var(--faint);font-family:var(--mono);font-size:11.5px}
+
+  .pill{display:inline-block;padding:2px 9px;border-radius:2px;font-size:10px;
+    font-family:var(--mono);letter-spacing:.6px}
+  .BREACH{background:var(--redbg);color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+  .CRITICAL{background:var(--redbg);color:var(--red)}
+  .WARNING{background:var(--amberbg);color:var(--amber)}
+  .WATCH{background:var(--purplebg);color:var(--purple)}
+  .OK{background:var(--greenbg);color:var(--green)}
+  .UNKNOWN{background:var(--p2);color:var(--faint)}
+  .idx{display:inline-block;padding:1px 7px;border-radius:2px;font-size:9.5px;
+    background:var(--bluebg);color:var(--blue);font-family:var(--mono);letter-spacing:.4px}
+
+  .bar{height:6px;background:var(--p2);border-radius:3px;overflow:hidden;
+    min-width:76px;display:inline-block;vertical-align:middle}
+  .bar i{display:block;height:100%;border-radius:3px}
+
+  h2{font-family:var(--display);font-style:italic;font-weight:400;
+    font-size:25px;margin:34px 0 8px;letter-spacing:-.3px}
+  .empty{padding:36px 20px;text-align:center;color:var(--faint);font-size:13.5px}
+  .empty code{font-family:var(--mono);background:var(--p2);padding:2px 6px;border-radius:4px}
+
+  details{background:var(--card-bg);border:1px solid var(--card-border);border-radius:4px;
+    padding:13px 16px;margin-bottom:9px}
+  summary{cursor:pointer;font-family:var(--display);font-style:italic;font-size:19px}
+  details p,details ul{font-family:var(--serif);font-size:16px;line-height:1.7;
+    color:var(--text-muted);margin:10px 0 0}
+  details li{margin-bottom:7px}
+  details code{font-family:var(--mono);font-size:12px;background:var(--p2);padding:1px 5px;border-radius:4px}
+  details a{color:var(--accent)}
+  blockquote{margin:12px 0;padding:6px 0 6px 17px;border-left:2px solid var(--card-border-hover);
+    font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.7;color:var(--text)}
+
+  .missing{text-align:left;padding:12px 14px;font-family:var(--mono);font-size:11.5px;
+    color:var(--text-muted);word-break:break-all;line-height:1.8}
+
+  footer{margin-top:44px;padding:20px 0 46px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--faint)}
+  footer p{margin:0 0 6px}
+  footer a{color:var(--text-muted)}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <a href="/" title="raahul42.github.io">&larr; raahul42.github.io</a>
+  <a href="/finance">Finance</a>
+  <span class="sp"></span>
+  <a id="srcLink" href="https://github.com/raahul42/raahul42.github.io/tree/master/mf-house-tracker">Source</a>
+  <button id="themeBtn" type="button">theme</button>
+</div></div>
+
+<div class="wrap">
+
+<header>
+  <h1>MF House Tracker.</h1>
+  <p class="tag">Every free tool shows mutual fund holdings <b>per scheme</b>. The SEBI cap that
+  actually constrains a fund house applies <b>across all its schemes combined</b> — and nobody
+  publishes that. This does.</p>
+  <p class="meta" id="hdr">loading data.json&hellip;</p>
+</header>
+
+<div class="banner hide" id="banner"></div>
+
+<nav class="tabs">
+  <button class="on" data-t="watch">10% Watchlist</button>
+  <button data-t="houses">Fund Houses</button>
+  <button data-t="cats">Categories &amp; Top Funds</button>
+  <button data-t="quality">Data Quality</button>
+  <button data-t="about">Method</button>
+</nav>
+
+<section class="tab on" id="t-watch">
+  <div class="cards" id="wcards"></div>
+  <p class="lede">Each row is one fund house's holding in one company, summed across <em>all</em> its
+  schemes — the level the 10% cap applies at. Twelve schemes at 1% each puts a house at 12% while no
+  single scheme looks close to anything. Click any header to sort.</p>
+  <div class="controls">
+    <input id="q" placeholder="Filter by company, fund house or symbol…">
+    <select id="fAmc"><option value="">All fund houses</option></select>
+    <select id="fIndex">
+      <option value="">All companies</option>
+      <option value="midcap150">Nifty Midcap 150 only</option>
+      <option value="smallcap250">Nifty Smallcap 250 only</option>
+    </select>
+    <select id="fStatus">
+      <option value="">All statuses</option>
+      <option>BREACH</option><option>CRITICAL</option><option>WARNING</option>
+      <option>WATCH</option><option>OK</option><option>UNKNOWN</option>
+    </select>
+    <select id="fFloor">
+      <option value="7">&ge; 7% (watchlist)</option>
+      <option value="9">&ge; 9% (near-frozen)</option>
+      <option value="5">&ge; 5%</option>
+      <option value="0">Show everything</option>
+    </select>
+    <label class="chk"><input type="checkbox" id="fUnknown"> hide unmeasurable</label>
+  </div>
+  <div class="panel"><div class="scroll"><table id="tw">
+    <thead><tr>
+      <th class="l" data-k="company">Company</th>
+      <th class="l" data-k="amc">Fund house</th>
+      <th data-k="pct_voting_capital">% voting capital</th>
+      <th data-k="pct_voting_capital">vs 10% cap</th>
+      <th data-k="pct_free_float">% free float</th>
+      <th data-k="headroom_cr">Headroom &#8377;Cr</th>
+      <th data-k="scheme_count">Schemes</th>
+      <th data-k="market_value_cr">Value &#8377;Cr</th>
+      <th data-k="status">Status</th>
+    </tr></thead><tbody></tbody>
+  </table></div></div>
+</section>
+
+<section class="tab" id="t-houses">
+  <p class="lede">AUM from AMFI's quarterly disclosure. Band counts come from the holdings roll-up,
+  so they are only as complete as the share-capital reference — check <em>Data Quality</em> before
+  reading anything into a zero.</p>
+  <div class="panel"><div class="scroll"><table id="th">
+    <thead><tr>
+      <th class="l" data-k="amc">Fund house</th>
+      <th data-k="aum_cr">AAUM &#8377;Cr</th>
+      <th data-k="share">Industry share</th>
+      <th data-k="positions">Positions</th>
+      <th data-k="BREACH">Breach</th>
+      <th data-k="CRITICAL">Critical</th>
+      <th data-k="WARNING">Warning</th>
+      <th data-k="WATCH">Watch</th>
+      <th data-k="max_pct">Closest to cap</th>
+      <th class="l" data-k="max_company">In</th>
+    </tr></thead><tbody></tbody>
+  </table></div></div>
+</section>
+
+<section class="tab" id="t-cats">
+  <p class="lede">SEBI categories by total AUM. Plan and option variants are folded into one fund,
+  so these are true fund-level sizes rather than AMFI's per-plan rows.</p>
+  <div class="panel" style="margin-bottom:20px"><div class="scroll"><table id="tc">
+    <thead><tr>
+      <th class="l" data-k="category">Category</th>
+      <th data-k="total_aum_cr">Total AUM &#8377;Cr</th>
+      <th data-k="fund_count">Funds</th>
+      <th data-k="top5_share_pct">Top 5 share</th>
+      <th class="l" data-k="largest_fund">Largest fund</th>
+      <th data-k="largest_fund_aum_cr">Its AUM &#8377;Cr</th>
+      <th class="l" data-k="capacity_note">Capacity note</th>
+    </tr></thead><tbody></tbody>
+  </table></div></div>
+
+  <h2>Top funds by AUM within a category</h2>
+  <div class="controls"><select id="catPick"></select></div>
+  <div class="panel"><div class="scroll"><table id="tl">
+    <thead><tr>
+      <th data-k="rank_in_category">#</th>
+      <th class="l" data-k="display_name">Fund</th>
+      <th class="l" data-k="amc">Fund house</th>
+      <th data-k="aum_cr">AUM &#8377;Cr</th>
+      <th data-k="pct_of_category">% of category</th>
+      <th data-k="plan_count">Plans folded</th>
+    </tr></thead><tbody></tbody>
+  </table></div></div>
+</section>
+
+<section class="tab" id="t-quality">
+  <p class="lede">Read this before quoting any number from this page. A tracker that hides its gaps
+  is worse than no tracker.</p>
+  <div class="cards" id="qcards"></div>
+  <h2>Adapter runs</h2>
+  <div class="panel"><div class="scroll"><table id="tq">
+    <thead><tr>
+      <th class="l" data-k="amc">Fund house</th>
+      <th class="l" data-k="adapter">Adapter</th>
+      <th data-k="rows_parsed">Rows parsed</th>
+      <th data-k="rows_skipped_no_isin">Skipped (no ISIN)</th>
+      <th class="l" data-k="as_of">As of</th>
+    </tr></thead><tbody></tbody>
+  </table></div></div>
+  <h2>Held, but not measurable</h2>
+  <p class="lede">ISINs with no verified voting-share count. These show as <em>UNKNOWN</em> rather
+  than being dropped or assumed zero.</p>
+  <div class="panel"><div id="missing" class="empty"></div></div>
+</section>
+
+<section class="tab" id="t-about">
+  <details open><summary>What the 10% cap actually says</summary>
+    <blockquote>A mutual fund, under all its schemes, shall not own more than 10% of any company's
+    paid-up capital carrying voting rights.<br><span style="color:var(--faint);font-size:12px">
+    — SEBI (Mutual Funds) Regulations, Seventh Schedule</span></blockquote>
+    <p>Two things this implies, both commonly missed. The limit binds at the <b>fund house</b> level,
+    not the scheme level. And the denominator is <b>voting</b> paid-up capital, so DVR and
+    non-voting classes must be excluded — including them understates true ownership.</p>
+  </details>
+  <details><summary>Why free float is also shown</summary>
+    <p>Free float is not a regulation, but it decides whether a house can actually exit. With a 55%
+    promoter stake, 10% of paid-up capital is about 22% of tradeable shares. A position can be
+    legally fine and practically unsellable.</p>
+  </details>
+  <details><summary>Where the status bands come from</summary>
+    <p><code>BREACH</code> at 10% is regulatory. <code>CRITICAL</code> 9%, <code>WARNING</code> 8%
+    and <code>WATCH</code> 7% are this project's, not SEBI's. A house at 9% has broken no rule but
+    has effectively lost the ability to add — which is what matters when picking a fund.</p>
+  </details>
+  <details><summary>Why the midcap universe is the real constraint</summary>
+    <p>SEBI defines midcap as companies ranked 101–250 by full market cap — exactly 150 names — and
+    a midcap fund must hold at least 65% there. That list does not grow when money flows in. AMFI
+    reclassifies twice a year, and when a name graduates to largecap every midcap fund is forced to
+    trim. Companies here are tagged <span class="idx">midcap150</span> or
+    <span class="idx">smallcap250</span> from NSE's constituent lists so you can filter to the
+    universe that is actually crowded.</p>
+  </details>
+  <details><summary>Known limits</summary>
+    <ul>
+      <li>Monthly portfolio disclosures are due by the 10th of the following month, so everything
+        here is 30–45 days stale by construction. This cannot be real-time.</li>
+      <li>Share-capital coverage is incomplete and community-maintained. Gaps are shown, never
+        silently filled.</li>
+      <li>Quantities are summed at face value — no netting of derivatives or stock lending.</li>
+      <li>"Mutual fund" is mapped to AMC, which is usually right but can blur in group structures.</li>
+    </ul>
+  </details>
+  <details><summary>Prior art, honestly</summary>
+    <p><a href="https://rightadvise.com">RightAdvise</a> already publishes per-AMC pages summing each
+    stock's <em>value</em> across every scheme in a fund house. If you just want rupee exposure, use
+    them. What no public source does is divide by shares outstanding — without that denominator you
+    cannot tell who is near the wall. That missing denominator is the entire reason this exists.</p>
+  </details>
+</section>
+
+<footer>
+  <p>Informational only — not investment advice, not a compliance tool, not SEBI registered.
+  Figures are as-disclosed on the dates shown and go stale. Verify against scheme documents and
+  exchange filings before acting.</p>
+  <p>Open source (MIT) · built by <a href="https://raahul42.github.io">Raahul</a></p>
+</footer>
+
+</div>
+
+<script>
+const S={d:null,sort:{},cat:null};
+const el=id=>document.getElementById(id);
+const fmt=n=>n===null||n===undefined||Number.isNaN(n)?"—"
+  :Math.abs(n)>=1e5?(n/1e5).toFixed(2)+"L":n.toLocaleString('en-IN',{maximumFractionDigits:2});
+const pct=n=>n===null||n===undefined?"—":n.toFixed(2)+"%";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+(function(){
+  // Same localStorage key and default as raahul42.github.io, so a theme choice
+  // made on the main site carries straight into this page.
+  document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';
+  el('themeBtn').onclick=()=>{
+    const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+    document.documentElement.dataset.theme=next;
+    localStorage.setItem('theme',next);
+  };
+})();
+
+function barFor(p){
+  if(p===null||p===undefined) return '<span class="bar"><i style="width:0"></i></span>';
+  const w=Math.min(100,p/10*100);
+  const c=p>=10?'var(--red)':p>=9?'var(--red)':p>=8?'var(--amber)':p>=7?'var(--purple)':'var(--green)';
+  return `<span class="bar" title="${p.toFixed(2)}% of the 10% cap"><i style="width:${w}%;background:${c}"></i></span>`;
+}
+function render(tableId,rows,cells,cols){
+  const tb=document.querySelector('#'+tableId+' tbody');
+  if(!rows.length){
+    tb.innerHTML=`<tr><td colspan="${cols||12}" class="empty">Nothing to show.</td></tr>`;
+    return;
+  }
+  tb.innerHTML=rows.map(cells).join('');
+}
+function wireSort(tableId,redraw){
+  document.querySelectorAll('#'+tableId+' th').forEach(th=>{
+    th.onclick=()=>{
+      const k=th.dataset.k; if(!k) return;
+      const cur=S.sort[tableId]||{};
+      S.sort[tableId]={k,asc:cur.k===k?!cur.asc:false};
+      redraw();
+    };
+  });
+}
+function sortRows(tableId,rows){
+  const s=S.sort[tableId]; if(!s) return rows;
+  return [...rows].sort((a,b)=>{
+    let x=a[s.k],y=b[s.k];
+    const xn=typeof x==='number', yn=typeof y==='number';
+    if(x===null||x===undefined) x=(yn?-Infinity:'');
+    if(y===null||y===undefined) y=(xn?-Infinity:'');
+    if(typeof x==='string'&&typeof y==='string') return s.asc?x.localeCompare(y):y.localeCompare(x);
+    return s.asc?x-y:y-x;
+  });
+}
+
+function watchRows(){
+  const q=el('q').value.trim().toLowerCase();
+  const amc=el('fAmc').value, st=el('fStatus').value, ix=el('fIndex').value;
+  const floor=parseFloat(el('fFloor').value)||0;
+  const hideU=el('fUnknown').checked;
+  return (S.d.positions||[]).filter(p=>{
+    if(amc&&p.amc!==amc) return false;
+    if(st&&p.status!==st) return false;
+    if(ix&&p.index!==ix) return false;
+    if(hideU&&p.status==='UNKNOWN') return false;
+    if(floor>0&&(p.pct_voting_capital===null||p.pct_voting_capital<floor)) return false;
+    if(q&&!((p.company||'')+' '+(p.amc||'')+' '+(p.symbol||'')).toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+function drawWatch(){
+  render('tw',sortRows('tw',watchRows()),p=>`<tr>
+    <td class="l"><strong>${esc(p.company)||'—'}</strong>
+      ${p.symbol?` <span class="sym">${esc(p.symbol)}</span>`:''}
+      ${p.index?` <span class="idx">${esc(p.index)}</span>`:''}</td>
+    <td class="l">${esc(p.amc)}</td>
+    <td>${pct(p.pct_voting_capital)}</td>
+    <td>${barFor(p.pct_voting_capital)}</td>
+    <td>${pct(p.pct_free_float)}</td>
+    <td${(p.headroom_cr??1)<0?' style="color:var(--red);font-weight:600"':''}>${fmt(p.headroom_cr)}</td>
+    <td>${p.scheme_count||'—'}</td>
+    <td>${fmt(p.market_value_cr)}</td>
+    <td><span class="pill ${p.status}">${p.status}</span></td></tr>`,9);
+
+  const all=S.d.positions||[], n=b=>all.filter(p=>p.status===b).length;
+  el('wcards').innerHTML=[
+    ['Positions tracked',fmt(all.length),'fund house × company pairs'],
+    ['At or over 10%',n('BREACH'),'the regulatory wall'],
+    ['≥ 9% — near frozen',n('CRITICAL'),'cannot meaningfully add'],
+    ['≥ 8%',n('WARNING'),'room is thin'],
+    ['≥ 7%',n('WATCH'),'worth monitoring'],
+    ['Unmeasurable',n('UNKNOWN'),'no verified denominator'],
+  ].map(([l,v,x])=>`<div class="card"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${x}</div></div>`).join('');
+}
+
+function drawHouses(){
+  const aum={}; (S.d.amc_aum||[]).forEach(a=>aum[a.amc]=a.aum_cr);
+  const total=Object.values(aum).reduce((a,b)=>a+b,0)||1;
+  const byAmc={}; (S.d.houses||[]).forEach(h=>byAmc[h.amc]=h);
+  const rows=[...new Set([...Object.keys(aum),...Object.keys(byAmc)])].map(nm=>{
+    const h=byAmc[nm]||{};
+    return {amc:nm,aum_cr:aum[nm]??null,
+      share:aum[nm]?+(aum[nm]/total*100).toFixed(2):null,
+      positions:h.positions??0,BREACH:h.BREACH??0,CRITICAL:h.CRITICAL??0,
+      WARNING:h.WARNING??0,WATCH:h.WATCH??0,max_pct:h.max_pct??null,
+      max_company:h.max_company||''};
+  });
+  if(!S.sort['th']) S.sort['th']={k:'aum_cr',asc:false};
+  render('th',sortRows('th',rows),r=>`<tr>
+    <td class="l"><strong>${esc(r.amc)}</strong></td>
+    <td>${fmt(r.aum_cr)}</td><td>${pct(r.share)}</td>
+    <td>${r.positions||'—'}</td>
+    <td>${r.BREACH?`<span class="pill BREACH">${r.BREACH}</span>`:''}</td>
+    <td>${r.CRITICAL||''}</td><td>${r.WARNING||''}</td><td>${r.WATCH||''}</td>
+    <td>${pct(r.max_pct)}</td><td class="l">${esc(r.max_company)||'—'}</td></tr>`,10);
+}
+
+function drawCats(){
+  const cats=S.d.categories||[];
+  if(!S.sort['tc']) S.sort['tc']={k:'total_aum_cr',asc:false};
+  render('tc',sortRows('tc',cats),c=>`<tr>
+    <td class="l"><strong>${esc(c.category)}</strong></td>
+    <td>${fmt(c.total_aum_cr)}</td><td>${c.fund_count}</td>
+    <td>${pct(c.top5_share_pct)}</td>
+    <td class="l">${esc(c.largest_fund)||'—'}</td><td>${fmt(c.largest_fund_aum_cr)}</td>
+    <td class="l" style="color:var(--amber)">${esc(c.capacity_note)}</td></tr>`,7);
+
+  const pick=el('catPick'), keys=Object.keys(S.d.league||{}).sort();
+  if(!pick.options.length){
+    pick.innerHTML=keys.length?keys.map(k=>`<option>${esc(k)}</option>`).join('')
+      :'<option value="">no category data — run `mfht schemes --enrich`</option>';
+    pick.onchange=()=>{S.cat=pick.value;drawLeague();};
+    S.cat=keys.find(k=>/Mid Cap/.test(k))||keys[0]||null;
+    if(S.cat) pick.value=S.cat;
+  }
+  drawLeague();
+}
+function drawLeague(){
+  const rows=(S.d.league||{})[S.cat]||[];
+  if(!S.sort['tl']) S.sort['tl']={k:'aum_cr',asc:false};
+  render('tl',sortRows('tl',rows),f=>`<tr>
+    <td>${f.rank_in_category}</td>
+    <td class="l"><strong>${esc(f.display_name)}</strong>${f.capacity_note?` <span class="idx">${esc(f.capacity_note)}</span>`:''}</td>
+    <td class="l">${esc(f.amc)}</td>
+    <td>${fmt(f.aum_cr)}</td><td>${pct(f.pct_of_category)}</td>
+    <td>${f.plan_count}</td></tr>`,6);
+}
+
+function drawQuality(){
+  const dq=S.d.data_quality||{}, cov=dq.reference_coverage||{};
+  el('qcards').innerHTML=[
+    ['Reference coverage',(cov.coverage_pct??0)+'%','held ISINs with a real denominator'],
+    ['ISINs seen',fmt(cov.isins_seen??0),'across all parsed holdings'],
+    ['Measurable',fmt(cov.isins_with_capital??0),'have verified voting shares'],
+    ['Named only',fmt(cov.isins_identified_only??0),'identified, no share count yet'],
+    ['With free float',fmt(cov.isins_with_free_float??0),'promoter % also known'],
+    ['Disclosure as of',S.d.as_of||'—','lags 30–45 days by rule'],
+  ].map(([l,v,x])=>`<div class="card"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${x}</div></div>`).join('');
+
+  if(!S.sort['tq']) S.sort['tq']={k:'rows_parsed',asc:false};
+  render('tq',sortRows('tq',dq.adapters||[]),a=>`<tr>
+    <td class="l">${esc(a.amc)}</td><td class="l">${esc(a.adapter)||'—'}</td>
+    <td>${fmt(a.rows_parsed)}</td><td>${fmt(a.rows_skipped_no_isin)}</td>
+    <td class="l">${esc(a.as_of)||'—'}</td></tr>`,5);
+
+  const miss=cov.missing||[];
+  el('missing').innerHTML=miss.length
+    ? `<div class="missing">${miss.map(esc).join('  ')}</div>
+       <div style="padding:0 14px 12px;color:var(--faint);font-size:12.5px">${miss.length} shown.
+       Add verified voting-share counts to <code>data/reference/shares_outstanding.csv</code>.</div>`
+    : 'Every held ISIN has a verified denominator, or nothing has loaded yet.';
+}
+
+document.querySelectorAll('nav.tabs button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); el('t-'+b.dataset.t).classList.add('on');
+  };
+});
+['q','fAmc','fStatus','fFloor','fIndex','fUnknown'].forEach(id=>
+  el(id).addEventListener(id==='q'?'input':'change',drawWatch));
+wireSort('tw',drawWatch); wireSort('th',drawHouses);
+wireSort('tc',drawCats);  wireSort('tl',drawLeague); wireSort('tq',drawQuality);
+
+fetch('data.json',{cache:'no-cache'}).then(r=>{
+  if(!r.ok) throw new Error('data.json not found');
+  return r.json();
+}).then(d=>{
+  S.d=d;
+  const n=(d.positions||[]).length;
+  el('hdr').innerHTML=`holdings as of <b>${esc(d.as_of)||'?'}</b> · built <b>`+
+    `${esc((d.generated_utc||'').replace('T',' ').replace('+00:00',' UTC'))}</b> · `+
+    `<b>${n}</b> house positions · cap <b>${d.meta?.cap_pct??10}%</b>`;
+  if(d.demo){
+    el('banner').className='banner';
+    el('banner').innerHTML='<b>Demo data.</b> These are synthetic <code>DEMOCO-n</code> companies '+
+      'generated to exercise the interface — every number here is invented. Run the pipeline in the '+
+      'repo to load real monthly disclosures.';
+  }
+  const amcs=[...new Set((d.positions||[]).map(p=>p.amc))].sort();
+  el('fAmc').innerHTML='<option value="">All fund houses</option>'+
+    amcs.map(a=>`<option>${esc(a)}</option>`).join('');
+  drawWatch(); drawHouses(); drawCats(); drawQuality();
+}).catch(e=>{
+  el('hdr').innerHTML=`<span style="color:var(--red)">${esc(e.message)}</span>`;
+});
+</script>
+</body>
+</html>

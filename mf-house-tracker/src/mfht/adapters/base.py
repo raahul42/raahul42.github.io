@@ -3,22 +3,17 @@ Monthly portfolio disclosure parsing.
 
 Why this file is heuristic rather than a strict schema
 -----------------------------------------------------
-SEBI mandates that AMCs publish full scheme portfolios monthly (due by the
-10th of the following month) and prescribes the *columns*. It does not
-prescribe the workbook layout. In practice you get:
-
+SEBI mandates monthly scheme portfolios (due by the 10th of the following
+month) and prescribes the *columns*, not the workbook layout. In practice:
   - a title block of 2-12 junk rows before the real header
-  - one sheet per scheme, or all schemes stacked on one sheet with
-    scheme names as section separators
+  - one sheet per scheme, or all schemes stacked with name separators
   - "Quantity" vs "Qty" vs "No. of Shares"
   - market value in Rs, lakhs, or crores, sometimes unlabelled
-  - grand-total and sub-total rows mixed in with holdings
+  - grand/sub-total rows mixed in with holdings
   - ISIN blank for derivatives, TREPS, cash and "Other Receivables"
 
-So the parser sniffs the header row, maps columns by fuzzy name, and drops
-rows that fail an ISIN sanity check. When an AMC's layout is too odd, add a
-subclass in this package and register it in ``registry.py`` — that is the
-main way to contribute to this project.
+So the parser sniffs the header, maps columns fuzzily, and drops rows that fail
+an ISIN check. When a layout is too odd, subclass and register in registry.py.
 """
 
 from __future__ import annotations
@@ -29,10 +24,8 @@ from typing import Iterator
 
 from ..aggregate import Holding
 
-# ISIN: 2-letter country + 9 alphanumeric + 1 check digit.
 ISIN_RE = re.compile(r"^IN[A-Z0-9]{9}[0-9]$")
 
-# Fuzzy column matching. First match wins, so order matters.
 COLUMN_ALIASES: dict[str, tuple[str, ...]] = {
     "company": ("name of the instrument", "name of instrument", "instrument",
                 "company name", "security name", "particulars", "name"),
@@ -46,7 +39,6 @@ COLUMN_ALIASES: dict[str, tuple[str, ...]] = {
     "rating": ("rating", "industry", "rating / industry", "industry / rating"),
 }
 
-# Rows that are structure, not holdings.
 SKIP_ROW_PATTERNS = (
     "total", "grand total", "sub total", "subtotal", "net assets",
     "net current asset", "other receivable", "other payable",
@@ -54,7 +46,6 @@ SKIP_ROW_PATTERNS = (
     "reverse repo", "net receivable", "notes:", "note :",
 )
 
-# Market-value unit detection from the header text.
 UNIT_SCALE_TO_CRORE = {
     "crore": 1.0, "cr.": 1.0, "cr": 1.0, "crs": 1.0,
     "lakh": 0.01, "lac": 0.01, "lakhs": 0.01,
@@ -64,6 +55,47 @@ UNIT_SCALE_TO_CRORE = {
 
 def norm(s: object) -> str:
     return re.sub(r"\s+", " ", str(s or "")).strip().lower()
+
+
+# Disclosure dates live in the title block, in whatever phrasing the AMC likes.
+_MONTHS = {m: i for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun",
+     "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+
+_DATE_PATTERNS = (
+    re.compile(r"(\d{1,2})(?:st|nd|rd|th)?[\s,-]+([a-z]{3,9})[\s,-]+(\d{4})"),
+    re.compile(r"([a-z]{3,9})[\s,-]+(\d{1,2})(?:st|nd|rd|th)?[\s,-]+(\d{4})"),
+    re.compile(r"(\d{1,2})[/-](\d{1,2})[/-](\d{4})"),
+)
+
+
+def extract_as_of(rows: list[list], max_scan: int = 12) -> str:
+    """Pull the disclosure date out of a title block as ISO, or "" if none.
+
+    Never guess: a wrong as-of makes stale data look current, the one lie this
+    project must not tell.
+    """
+    blob = " ".join(norm(c) for row in rows[:max_scan] for c in row if c is not None)
+    if not blob:
+        return ""
+    for pat in _DATE_PATTERNS:
+        for m in pat.finditer(blob):
+            a, b, y = m.groups()
+            try:
+                year = int(y)
+                if not (2000 <= year <= 2100):
+                    continue
+                if a.isdigit() and b.isdigit():
+                    day, mon = int(a), int(b)
+                elif a.isdigit():
+                    day, mon = int(a), _MONTHS.get(b[:3], 0)
+                else:
+                    mon, day = _MONTHS.get(a[:3], 0), int(b)
+                if 1 <= mon <= 12 and 1 <= day <= 31:
+                    return f"{year:04d}-{mon:02d}-{day:02d}"
+            except (ValueError, TypeError):
+                continue
+    return ""
 
 
 def is_isin(v: object) -> bool:
@@ -78,13 +110,7 @@ def looks_like_total(company: str) -> bool:
 
 
 def detect_unit_scale(header_cells: list[str]) -> float:
-    """
-    Return the multiplier that converts market value to crore.
-
-    Defaults to 1.0 (assume crore) because that is the most common. A wrong
-    guess here is a 100x error, so ``PortfolioAdapter.parse`` also runs a
-    sanity check against scheme AUM when it is available.
-    """
+    """Multiplier converting market value to crore. Defaults to 1.0 (crore)."""
     blob = " ".join(header_cells).lower()
     for token, scale in UNIT_SCALE_TO_CRORE.items():
         if f"({token})" in blob or f"in {token}" in blob or f"rs. in {token}" in blob:
@@ -93,13 +119,10 @@ def detect_unit_scale(header_cells: list[str]) -> float:
 
 
 class PortfolioAdapter:
-    """
-    Base adapter. Subclass and override ``sheet_filter`` / ``scheme_name_for``
-    for AMCs whose workbooks don't follow the common shape.
-    """
+    """Base adapter. Subclass ``sheet_filter`` / ``scheme_name_for`` for AMCs
+    whose workbooks don't follow the common shape."""
 
     amc: str = ""
-    #: Set True when all schemes are stacked on one sheet with name separators.
     stacked_sheets: bool = False
 
     def __init__(self, amc: str, as_of: str = "", categories: dict[str, str] | None = None):
@@ -108,30 +131,20 @@ class PortfolioAdapter:
         self.categories = categories or {}
         self.skipped_no_isin = 0
         self.rows_parsed = 0
-
-    # -- overridable hooks -------------------------------------------------
+        #: Date read out of the workbook when none was supplied.
+        self.detected_as_of = ""
 
     def sheet_filter(self, sheet_name: str) -> bool:
-        """Return False to ignore a sheet (index/disclaimer/notes tabs)."""
         n = norm(sheet_name)
         return not any(k in n for k in ("index", "content", "disclaimer", "note"))
 
     def scheme_name_for(self, sheet_name: str, header_context: str) -> str:
-        """Where the scheme name lives. Usually the sheet name."""
         return sheet_name.strip() or header_context.strip()
 
     def category_for(self, scheme_name: str) -> str:
         return self.categories.get(norm(scheme_name), "")
 
-    # -- parsing -----------------------------------------------------------
-
     def find_header(self, rows: list[list], max_scan: int = 25) -> tuple[int, dict[str, int], float]:
-        """
-        Locate the header row and map our canonical fields to column indexes.
-
-        A row qualifies as the header if it contains an ISIN-ish column plus at
-        least one of quantity / market value.
-        """
         for i, row in enumerate(rows[:max_scan]):
             cells = [norm(c) for c in row]
             if not any(cells):
@@ -160,6 +173,9 @@ class PortfolioAdapter:
     def parse_rows(self, rows: list[list], scheme: str) -> Iterator[Holding]:
         hdr_i, cols, scale = self.find_header(rows)
         category = self.category_for(scheme)
+        as_of = self.as_of or extract_as_of(rows[:hdr_i] or rows)
+        if as_of and not self.detected_as_of:
+            self.detected_as_of = as_of
 
         for row in rows[hdr_i + 1:]:
             if not any(str(c or "").strip() for c in row):
@@ -171,40 +187,27 @@ class PortfolioAdapter:
 
             company = str(cell("company") or "").strip()
             isin = str(cell("isin") or "").strip().upper()
-
             if looks_like_total(company):
                 continue
             if not is_isin(isin):
-                # Derivatives, TREPS, cash, and margin rows land here. That is
-                # correct — they have no paid-up capital denominator. We count
-                # them so the run report can flag an adapter that is silently
-                # dropping real equity rows.
                 self.skipped_no_isin += 1
                 continue
 
             self.rows_parsed += 1
             yield Holding(
-                amc=self.amc,
-                scheme=scheme,
-                scheme_category=category,
-                isin=isin,
-                company=company,
-                quantity=self.to_float(cell("quantity")),
+                amc=self.amc, scheme=scheme, scheme_category=category, isin=isin,
+                company=company, quantity=self.to_float(cell("quantity")),
                 market_value_cr=self.to_float(cell("market_value")) * scale,
-                pct_to_nav=self.to_float(cell("pct_nav")) or None,
-                as_of=self.as_of,
+                pct_to_nav=self.to_float(cell("pct_nav")) or None, as_of=as_of,
             )
 
     def parse(self, path: Path) -> list[Holding]:
-        """Parse an .xlsx/.xls monthly portfolio workbook."""
         try:
             import openpyxl
         except ImportError as exc:  # pragma: no cover
             raise SystemExit("pip install openpyxl") from exc
-
         wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
         holdings: list[Holding] = []
-
         for ws in wb.worksheets:
             if not self.sheet_filter(ws.title):
                 continue
@@ -215,17 +218,16 @@ class PortfolioAdapter:
             try:
                 holdings.extend(self.parse_rows(rows, scheme))
             except ValueError:
-                continue  # sheet has no header; not a portfolio sheet
-
+                continue
         wb.close()
         return holdings
 
     def report(self) -> dict:
-        """Per-run diagnostics. Surfaced in the site's data-quality panel."""
         return {
             "amc": self.amc,
-            "as_of": self.as_of,
+            "as_of": self.as_of or self.detected_as_of,
             "rows_parsed": self.rows_parsed,
             "rows_skipped_no_isin": self.skipped_no_isin,
             "adapter": type(self).__name__,
+            "detected_as_of": self.detected_as_of,
         }

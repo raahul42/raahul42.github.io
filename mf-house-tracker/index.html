@@ -10,146 +10,140 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9889;</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128202;</text></svg>">
 <style>
-  /* Ink-and-paper palette, matching raahul42.github.io/retro.css.
-     Variable names mirror the host site (--bg, --text, --accent, --card-*). */
-  :root,
-  html[data-theme="light"]{
-    --bg:#ddb882; --bg-surface:#cfa06e;
-    --text:#1c0f00; --text-muted:#543b1e;
-    --accent:#8b1a1a; --accent-2:#5c4a1e;
-    --card-bg:rgba(28,15,0,.04); --card-border:rgba(28,15,0,.16);
-    --card-border-hover:rgba(28,15,0,.36);
-    --panel:rgba(28,15,0,.035); --p2:rgba(28,15,0,.07); --line:rgba(28,15,0,.16);
-    --faint:rgba(84,59,30,.65);
-    --red:#8b1a1a; --amber:#8a5a00; --green:#3d5c1e; --purple:#5c3a6e; --blue:#2a4d6e;
-    --redbg:rgba(139,26,26,.10); --amberbg:rgba(138,90,0,.11);
-    --greenbg:rgba(61,92,30,.11); --purplebg:rgba(92,58,110,.10); --bluebg:rgba(42,77,110,.10);
-    --serif:'Crimson Text',Georgia,serif;
-    --display:'IM Fell English',Georgia,serif;
-    --mono:'Special Elite',ui-monospace,Menlo,monospace;
+  /* Clean, high-contrast data-tool aesthetic. Light default, real dark mode.
+     Numbers use tabular figures; type is Inter throughout for scanability. */
+  :root, html[data-theme="light"]{
+    --bg:#ffffff; --surface:#f7f8fa; --surface-2:#eef0f4; --line:#e2e5ea;
+    --ink:#0f1720; --muted:#5a6472; --faint:#8b95a3;
+    --accent:#2563eb; --accent-weak:#eff4ff;
+    --red:#c0392b; --redbg:#fdecea; --redline:#f5b7b1;
+    --amber:#b8770a; --amberbg:#fdf3e2;
+    --green:#1a7f4b; --greenbg:#e7f6ee;
+    --purple:#6d3fc4; --purplebg:#f0eafc;
+    --blue:#2563eb; --bluebg:#eff4ff;
+    --shadow:0 1px 2px rgba(15,23,32,.06), 0 1px 3px rgba(15,23,32,.04);
   }
   html[data-theme="dark"]{
-    --bg:#1c1409; --bg-surface:#251b0e;
-    --text:#e8dfc8; --text-muted:#a89070;
-    --accent:#c47a2c; --accent-2:#8b6914;
-    --card-bg:rgba(232,223,200,.04); --card-border:rgba(232,223,200,.12);
-    --card-border-hover:rgba(232,223,200,.25);
-    --panel:rgba(232,223,200,.035); --p2:rgba(232,223,200,.07); --line:rgba(232,223,200,.12);
-    --faint:rgba(168,144,112,.7);
-    --red:#e07a5f; --amber:#c47a2c; --green:#9aae63; --purple:#b08cc4; --blue:#7fa3c4;
-    --redbg:rgba(224,122,95,.14); --amberbg:rgba(196,122,44,.14);
-    --greenbg:rgba(154,174,99,.13); --purplebg:rgba(176,140,196,.13); --bluebg:rgba(127,163,196,.12);
+    --bg:#0d1117; --surface:#161b22; --surface-2:#1c232d; --line:#2a313c;
+    --ink:#e6edf3; --muted:#9aa5b1; --faint:#6a7480;
+    --accent:#4d8dff; --accent-weak:#132033;
+    --red:#ff6b5e; --redbg:#2a1614; --redline:#5a2a24;
+    --amber:#e0a33a; --amberbg:#2a2113;
+    --green:#4ac47e; --greenbg:#12251a;
+    --purple:#b088f0; --purplebg:#1e1830;
+    --blue:#4d8dff; --bluebg:#132033;
+    --shadow:0 1px 2px rgba(0,0,0,.3);
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);
-    font:15px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    -webkit-font-smoothing:antialiased}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1,"cv05" 1}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
 
-  .topbar{border-bottom:1px solid var(--line);padding:13px 0;font-size:13px}
-  .topbar .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-  .topbar a{color:var(--text-muted);text-decoration:none;font-family:var(--mono);font-size:11.5px;letter-spacing:.4px}
-  .topbar a:hover{color:var(--text)}
+  .topbar{background:var(--surface);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;gap:20px;align-items:center;height:52px}
+  .topbar a{color:var(--muted);font-size:13.5px;font-weight:500}
+  .topbar a:hover{color:var(--ink);text-decoration:none}
   .topbar .sp{flex:1}
-  #themeBtn{background:none;border:1px solid var(--card-border);color:var(--text-muted);
-    border-radius:2px;padding:3px 12px;cursor:pointer;
-    font-family:var(--mono);font-size:11px;letter-spacing:.5px}
-  #themeBtn:hover{color:var(--text)}
+  #themeBtn{background:var(--bg);border:1px solid var(--line);color:var(--muted);
+    border-radius:7px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px;font-weight:500}
+  #themeBtn:hover{color:var(--ink);border-color:var(--faint)}
 
-  header{padding:38px 0 8px}
-  h1{font-family:var(--display);font-style:italic;font-weight:400;
-    font-size:clamp(38px,7vw,58px);margin:0;letter-spacing:-1px;line-height:1.1}
-  .tag{color:var(--text-muted);font-family:var(--serif);font-size:19px;
-    line-height:1.75;margin:12px 0 0;max-width:62ch}
-  .tag b{color:var(--text);font-weight:600}
-  .meta{color:var(--faint);font-size:11.5px;margin:16px 0 0;font-family:var(--mono);letter-spacing:.4px}
-  .meta b{color:var(--text-muted);font-weight:600}
+  header{padding:44px 0 4px}
+  h1{font-size:34px;font-weight:800;letter-spacing:-.9px;margin:0}
+  .tag{color:var(--muted);font-size:17px;line-height:1.6;margin:12px 0 0;max-width:70ch}
+  .tag b{color:var(--ink);font-weight:600}
+  .meta{color:var(--faint);font-size:12.5px;margin:16px 0 0;
+    font-variant-numeric:tabular-nums;letter-spacing:.2px}
+  .meta b{color:var(--muted);font-weight:600}
 
-  .banner{border-radius:4px;padding:12px 15px;margin:20px 0 0;font-size:13.5px;
+  .banner{border-radius:9px;padding:13px 16px;margin:20px 0 0;font-size:14px;
     background:var(--amberbg);border:1px solid var(--amber);color:var(--amber)}
   .banner.hide{display:none}
   .banner b{font-weight:700}
 
-  nav.tabs{display:flex;gap:2px;flex-wrap:wrap;margin:26px 0 22px;
+  nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:28px 0 22px;
     border-bottom:1px solid var(--line)}
   nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;
-    color:var(--text-muted);padding:9px 14px;font:inherit;font-size:14px;cursor:pointer;
-    margin-bottom:-1px}
-  nav.tabs button:hover{color:var(--text)}
-  nav.tabs button.on{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
-  .tab{display:none} .tab.on{display:block}
+    color:var(--muted);padding:10px 15px;font:inherit;font-size:14.5px;font-weight:600;
+    cursor:pointer;margin-bottom:-1px;border-radius:6px 6px 0 0}
+  nav.tabs button:hover{color:var(--ink);background:var(--surface)}
+  nav.tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+  .tab{display:none} .tab.on{display:block;animation:fade .2s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin-bottom:20px}
-  .card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:4px;padding:13px 15px}
-  .card .l{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;
-    letter-spacing:1.1px;color:var(--faint)}
-  .card .v{font-size:24px;font-weight:680;margin:6px 0 3px;letter-spacing:-.7px}
-  .card .n{font-size:11.5px;color:var(--text-muted);line-height:1.45}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:15px 17px;box-shadow:var(--shadow)}
+  .card .l{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--faint);font-weight:700}
+  .card .v{font-size:27px;font-weight:800;margin:7px 0 3px;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
+  .card .n{font-size:12px;color:var(--muted);line-height:1.4}
 
-  .lede{color:var(--text-muted);font-family:var(--serif);font-size:16.5px;line-height:1.7;margin:0 0 16px;max-width:88ch}
-  .lede em{color:var(--text);font-style:italic}
+  .lede{color:var(--muted);font-size:15px;line-height:1.65;margin:0 0 16px;max-width:92ch}
+  .lede em{color:var(--ink);font-style:normal;font-weight:600}
 
-  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
-  input,select{background:var(--card-bg);border:1px solid var(--card-border);color:var(--text);
-    padding:7px 11px;border-radius:3px;font:inherit;font-size:13.5px}
-  input{min-width:240px}
-  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
-  label.chk{font-size:13px;color:var(--text-muted);display:flex;align-items:center;gap:6px;cursor:pointer}
+  .controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+  input,select{background:var(--bg);border:1px solid var(--line);color:var(--ink);
+    padding:8px 12px;border-radius:8px;font:inherit;font-size:14px;transition:border-color .15s}
+  input{min-width:250px}
+  input::placeholder{color:var(--faint)}
+  input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-weak)}
+  label.chk{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:7px;cursor:pointer}
+  select{cursor:pointer}
 
-  .panel{background:var(--card-bg);border:1px solid var(--card-border);border-radius:4px;overflow:hidden}
-  .scroll{max-height:620px;overflow:auto}
-  table{width:100%;border-collapse:collapse;font-size:13.5px}
-  th,td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-  th{color:var(--faint);font-family:var(--mono);font-size:10px;text-transform:uppercase;
-    letter-spacing:1px;cursor:pointer;user-select:none;background:var(--bg-surface);
+  .panel{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  .scroll{max-height:640px;overflow:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:11px 13px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{font-variant-numeric:tabular-nums}
+  th{color:var(--faint);font-size:11px;text-transform:uppercase;letter-spacing:.5px;
+    font-weight:700;cursor:pointer;user-select:none;background:var(--surface);
     position:sticky;top:0;z-index:1}
-  th:hover{color:var(--text)}
+  th:hover{color:var(--ink)}
   th.l,td.l{text-align:left;white-space:normal}
-  tbody tr:hover{background:var(--p2)}
+  tbody tr:hover{background:var(--surface)}
   tbody tr:last-child td{border-bottom:0}
-  td .sym{color:var(--faint);font-family:var(--mono);font-size:11.5px}
+  td .sym{color:var(--faint);font-size:12px;font-weight:500}
 
-  .pill{display:inline-block;padding:2px 9px;border-radius:2px;font-size:10px;
-    font-family:var(--mono);letter-spacing:.6px}
-  .BREACH{background:var(--redbg);color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
-  .CRITICAL{background:var(--redbg);color:var(--red)}
+  .pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.2px}
+  .BREACH{background:var(--red);color:#fff}
+  .CRITICAL{background:var(--redbg);color:var(--red);box-shadow:inset 0 0 0 1px var(--redline)}
   .WARNING{background:var(--amberbg);color:var(--amber)}
   .WATCH{background:var(--purplebg);color:var(--purple)}
   .OK{background:var(--greenbg);color:var(--green)}
-  .UNKNOWN{background:var(--p2);color:var(--faint)}
-  .idx{display:inline-block;padding:1px 7px;border-radius:2px;font-size:9.5px;
-    background:var(--bluebg);color:var(--blue);font-family:var(--mono);letter-spacing:.4px}
+  .UNKNOWN{background:var(--surface-2);color:var(--faint)}
+  .idx{display:inline-block;padding:2px 8px;border-radius:5px;font-size:10.5px;font-weight:600;
+    background:var(--bluebg);color:var(--blue);letter-spacing:.2px}
 
-  .bar{height:6px;background:var(--p2);border-radius:3px;overflow:hidden;
-    min-width:76px;display:inline-block;vertical-align:middle}
-  .bar i{display:block;height:100%;border-radius:3px}
+  .bar{height:7px;background:var(--surface-2);border-radius:4px;overflow:hidden;
+    min-width:84px;display:inline-block;vertical-align:middle}
+  .bar i{display:block;height:100%;border-radius:4px}
 
-  h2{font-family:var(--display);font-style:italic;font-weight:400;
-    font-size:25px;margin:34px 0 8px;letter-spacing:-.3px}
-  .empty{padding:36px 20px;text-align:center;color:var(--faint);font-size:13.5px}
-  .empty code{font-family:var(--mono);background:var(--p2);padding:2px 6px;border-radius:4px}
+  h2{font-size:18px;font-weight:700;margin:32px 0 8px;letter-spacing:-.3px}
+  .empty{padding:40px 20px;text-align:center;color:var(--faint);font-size:14px}
+  .empty code{background:var(--surface-2);padding:2px 7px;border-radius:5px;font-size:12.5px}
 
-  details{background:var(--card-bg);border:1px solid var(--card-border);border-radius:4px;
-    padding:13px 16px;margin-bottom:9px}
-  summary{cursor:pointer;font-family:var(--display);font-style:italic;font-size:19px}
-  details p,details ul{font-family:var(--serif);font-size:16px;line-height:1.7;
-    color:var(--text-muted);margin:10px 0 0}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:15px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-size:15.5px;font-weight:600;color:var(--ink)}
+  details p,details ul{font-size:14.5px;line-height:1.65;color:var(--muted);margin:11px 0 0}
   details li{margin-bottom:7px}
-  details code{font-family:var(--mono);font-size:12px;background:var(--p2);padding:1px 5px;border-radius:4px}
-  details a{color:var(--accent)}
-  blockquote{margin:12px 0;padding:6px 0 6px 17px;border-left:2px solid var(--card-border-hover);
-    font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.7;color:var(--text)}
+  details code{background:var(--surface-2);padding:1px 6px;border-radius:5px;font-size:12.5px}
+  blockquote{margin:12px 0;padding:12px 16px;border-left:3px solid var(--accent);
+    background:var(--accent-weak);border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.6;color:var(--ink)}
 
-  .missing{text-align:left;padding:12px 14px;font-family:var(--mono);font-size:11.5px;
-    color:var(--text-muted);word-break:break-all;line-height:1.8}
+  .missing{text-align:left;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12px;color:var(--muted);word-break:break-all;line-height:1.9}
 
-  footer{margin-top:44px;padding:20px 0 46px;border-top:1px solid var(--line);
-    font-size:12.5px;color:var(--faint)}
+  footer{margin-top:48px;padding:22px 0 52px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--faint);line-height:1.6}
   footer p{margin:0 0 6px}
-  footer a{color:var(--text-muted)}
+  footer a{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -158,14 +152,14 @@
   <a href="/" title="raahul42.github.io">&larr; raahul42.github.io</a>
   <a href="/finance">Finance</a>
   <span class="sp"></span>
-  <a id="srcLink" href="https://github.com/raahul42/raahul42.github.io/tree/master/mf-house-tracker">Source</a>
-  <button id="themeBtn" type="button">theme</button>
+  <a href="https://github.com/raahul42/raahul42.github.io/tree/master/mf-house-tracker">Source</a>
+  <button id="themeBtn" type="button">Theme</button>
 </div></div>
 
 <div class="wrap">
 
 <header>
-  <h1>MF House Tracker.</h1>
+  <h1>MF House Tracker</h1>
   <p class="tag">Every free tool shows mutual fund holdings <b>per scheme</b>. The SEBI cap that
   actually constrains a fund house applies <b>across all its schemes combined</b> — and nobody
   publishes that. This does.</p>
@@ -295,7 +289,7 @@
 <section class="tab" id="t-about">
   <details open><summary>What the 10% cap actually says</summary>
     <blockquote>A mutual fund, under all its schemes, shall not own more than 10% of any company's
-    paid-up capital carrying voting rights.<br><span style="color:var(--faint);font-size:12px">
+    paid-up capital carrying voting rights.<br><span style="color:var(--faint);font-size:12.5px">
     — SEBI (Mutual Funds) Regulations, Seventh Schedule</span></blockquote>
     <p>Two things this implies, both commonly missed. The limit binds at the <b>fund house</b> level,
     not the scheme level. And the denominator is <b>voting</b> paid-up capital, so DVR and
@@ -355,8 +349,6 @@ const pct=n=>n===null||n===undefined?"—":n.toFixed(2)+"%";
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 (function(){
-  // Same localStorage key and default as raahul42.github.io, so a theme choice
-  // made on the main site carries straight into this page.
   document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';
   el('themeBtn').onclick=()=>{
     const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
@@ -368,7 +360,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 function barFor(p){
   if(p===null||p===undefined) return '<span class="bar"><i style="width:0"></i></span>';
   const w=Math.min(100,p/10*100);
-  const c=p>=10?'var(--red)':p>=9?'var(--red)':p>=8?'var(--amber)':p>=7?'var(--purple)':'var(--green)';
+  const c=p>=9?'var(--red)':p>=8?'var(--amber)':p>=7?'var(--purple)':'var(--green)';
   return `<span class="bar" title="${p.toFixed(2)}% of the 10% cap"><i style="width:${w}%;background:${c}"></i></span>`;
 }
 function render(tableId,rows,cells,cols){
@@ -476,7 +468,7 @@ function drawCats(){
   const pick=el('catPick'), keys=Object.keys(S.d.league||{}).sort();
   if(!pick.options.length){
     pick.innerHTML=keys.length?keys.map(k=>`<option>${esc(k)}</option>`).join('')
-      :'<option value="">no category data — run `mfht schemes --enrich`</option>';
+      :'<option value="">no category data — run the schemes step</option>';
     pick.onchange=()=>{S.cat=pick.value;drawLeague();};
     S.cat=keys.find(k=>/Mid Cap/.test(k))||keys[0]||null;
     if(S.cat) pick.value=S.cat;
@@ -514,7 +506,7 @@ function drawQuality(){
   const miss=cov.missing||[];
   el('missing').innerHTML=miss.length
     ? `<div class="missing">${miss.map(esc).join('  ')}</div>
-       <div style="padding:0 14px 12px;color:var(--faint);font-size:12.5px">${miss.length} shown.
+       <div style="padding:0 16px 14px;color:var(--faint);font-size:12.5px">${miss.length} shown.
        Add verified voting-share counts to <code>data/reference/shares_outstanding.csv</code>.</div>`
     : 'Every held ISIN has a verified denominator, or nothing has loaded yet.';
 }

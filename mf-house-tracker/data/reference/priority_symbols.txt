@@ -1,0 +1,43 @@
+# Priority symbols -- fetch these first.
+#   mfht promoters --symbols @data/reference/priority_symbols.txt
+# [VERIFIED] = from a primary document; [HYPOTHESIS] = fetch-ordering guess only.
+# No promoter % is asserted here; values come only from `mfht promoters`.
+
+# [VERIFIED] HDFC Mid-Cap Fund top-10 (Fund Facts, 30 Jun 2026); India's largest midcap fund.
+FEDERALBNK
+MFSL
+AUBANK
+BALKRISIND
+FORTIS
+IPCALAB
+INDIANB
+GLENMARK
+VMM
+
+# [HYPOTHESIS] Dispersed-ownership candidates: banks/exchanges/registrars where
+# free float is large, so the cap binds soonest. NOT a claim about any of them.
+IDFCFIRSTB
+INDUSINDBK
+RBLBANK
+KARURVYSYA
+CUB
+BANDHANBNK
+J&KBANK
+MCX
+CDSL
+CAMS
+KFINTECH
+BSE
+ANGELONE
+NUVAMA
+COFORGE
+PERSISTENT
+MPHASIS
+CYIENT
+CROMPTON
+EXIDEIND
+SONACOMS
+LAURUSLABS
+AUROPHARMA
+LUPIN
+TATACHEM

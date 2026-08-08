@@ -62,13 +62,30 @@ def open_session(timeout: int = 20):
     return op
 
 
-def fetch_one(op, symbol: str, timeout: int = 20) -> dict | None:
-    url = QUOTE.format(sym=urllib.parse.quote(symbol))
+def _nsepython_quote(symbol: str) -> dict | None:
+    """Preferred path: nsepython does NSE's session handshake far more reliably
+    than raw urllib, which NSE's anti-bot wall tends to block from home IPs.
+    Install with `pip install nsepython`. Silently unavailable if not installed.
+    """
     try:
-        with op.open(url, timeout=timeout) as r:
-            payload = json.loads(_read(r).decode())
+        from nsepython import nse_eq  # type: ignore
     except Exception:
         return None
+    try:
+        return nse_eq(symbol)
+    except Exception:
+        return None
+
+
+def fetch_one(op, symbol: str, timeout: int = 20) -> dict | None:
+    payload = _nsepython_quote(symbol)
+    if payload is None:
+        url = QUOTE.format(sym=urllib.parse.quote(symbol))
+        try:
+            with op.open(url, timeout=timeout) as r:
+                payload = json.loads(_read(r).decode())
+        except Exception:
+            return None
     info = payload.get("securityInfo") or {}
     price = (payload.get("priceInfo") or {}).get("lastPrice")
     issued = info.get("issuedSize")

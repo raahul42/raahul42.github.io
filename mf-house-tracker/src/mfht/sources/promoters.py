@@ -84,17 +84,33 @@ def _num(v) -> float | None:
         return None
 
 
-def fetch_shareholding(symbol: str, timeout: int = 25) -> Shareholding | None:
+def _fetch_records(symbol: str, timeout: int) -> list | None:
+    """Prefer nsepython (handles NSE's anti-bot session); fall back to urllib.
+
+    Raw urllib gets blocked from home IPs by NSE's wall -- nsepython does the
+    homepage cookie dance properly. `pip install nsepython` to enable it.
+    """
     url = MASTER.format(sym=urllib.parse.quote(symbol))
+    try:
+        from nsepython import nsefetch  # type: ignore
+        recs = nsefetch(url)
+        if isinstance(recs, list):
+            return recs
+    except Exception:
+        pass
     req = urllib.request.Request(url, headers=HEADERS)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             raw = r.read()
             if r.headers.get("Content-Encoding") == "gzip":
                 raw = gzip.decompress(raw)
-            records = json.loads(raw.decode())
+            return json.loads(raw.decode())
     except Exception:
         return None
+
+
+def fetch_shareholding(symbol: str, timeout: int = 25) -> Shareholding | None:
+    records = _fetch_records(symbol, timeout)
     if not isinstance(records, list) or not records:
         return None
 

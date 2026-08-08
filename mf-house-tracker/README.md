@@ -68,6 +68,15 @@ output.
 
 ### With real data
 
+> **NSE blocks scripted access to its live API from ordinary IPs.** Install
+> `nsepython`, which performs the browser-like session handshake and gets
+> through where a plain script gets 100% failures:
+>
+>     pip install nsepython
+>
+> The fetchers below use it automatically when present, and fall back to
+> raw urllib otherwise. Expect rate-limiting regardless: run in batches.
+
 ```bash
 python -m mfht schemes --enrich     # scheme master from mfapi.in (slow, cached)
 

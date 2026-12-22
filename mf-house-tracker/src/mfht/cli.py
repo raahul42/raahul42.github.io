@@ -165,7 +165,12 @@ def _load_holdings_dir(d: Path, categories: dict[str, str]) -> tuple[list, list]
         amc = amc_dir.name
         ad = adapter_for(amc)(amc=amc, as_of="", categories=categories)
         n0 = len(holdings)
-        for book in sorted(list(amc_dir.glob("*.xlsx")) + list(amc_dir.glob("*.xls"))):
+        books = sorted(
+            p for p in amc_dir.iterdir()
+            if p.is_file() and p.suffix.lower() in (".xlsx", ".xls", ".xlsm")
+            and not p.name.startswith("~$")
+        )
+        for book in books:
             try:
                 holdings.extend(ad.parse(book))
             except Exception as exc:  # noqa: BLE001
@@ -241,7 +246,8 @@ def cmd_build(args) -> int:
         reference = merge_universe(reference, load_universe(Path(args.universe)))
         rp = DATA / "cache" / "adapter_reports.json"
         reports = json.loads(rp.read_text()) if rp.exists() else []
-        as_of = next((h.as_of for h in holdings if h.as_of), "unknown")
+        dates = [h.as_of for h in holdings if h.as_of]
+        as_of = max(dates) if dates else "unknown"
 
     positions = compute(holdings, reference)
     cov = ref_coverage(reference, {h.isin for h in holdings})

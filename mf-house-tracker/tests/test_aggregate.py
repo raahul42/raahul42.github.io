@@ -120,3 +120,10 @@ class TestReporting:
         assert row["amc"] == "A"
         assert row["CRITICAL"] == 1
         assert row["max_pct"] == pytest.approx(9.5)
+
+    def test_house_summary_unknown_only_has_none_max_pct(self):
+        out = compute([h("U", "s", "INE999999999", 1000)], {})
+        row = house_summary(out)[0]
+        assert row["amc"] == "U"
+        assert row["UNKNOWN"] == 1
+        assert row["max_pct"] is None

@@ -72,3 +72,17 @@ class TestFreeFloatConsequence:
         v = VotingCapital(isin="X", symbol="X", name="X",
                           shares_outstanding=1_000_000, promoter_pct=0.0)
         assert v.free_float_shares == 1_000_000
+
+
+def test_fetch_shareholding_handles_non_dict_records(monkeypatch):
+    from mfht.sources import promoters
+
+    monkeypatch.setattr(promoters, "_fetch_records", lambda sym, timeout: ["bad", None])
+    assert promoters.fetch_shareholding("TEST") is None
+
+
+def test_fetch_one_handles_non_dict_payload(monkeypatch):
+    from mfht.sources import nse
+
+    monkeypatch.setattr(nse, "_nsepython_quote", lambda sym: "rate limited")
+    assert nse.fetch_one(None, "TEST") is None

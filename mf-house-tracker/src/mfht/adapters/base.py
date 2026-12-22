@@ -18,6 +18,7 @@ an ISIN check. When a layout is too odd, subclass and register in registry.py.
 
 from __future__ import annotations
 
+import math
 import re
 from pathlib import Path
 from typing import Iterator
@@ -39,12 +40,18 @@ COLUMN_ALIASES: dict[str, tuple[str, ...]] = {
     "rating": ("rating", "industry", "rating / industry", "industry / rating"),
 }
 
-SKIP_ROW_PATTERNS = (
+TOTAL_ROW_PATTERNS = (
     "total", "grand total", "sub total", "subtotal", "net assets",
+    "notes:", "note :",
+)
+
+NON_EQUITY_PATTERNS = (
     "net current asset", "other receivable", "other payable",
     "cash and cash equivalent", "cash & cash equivalent", "treps",
-    "reverse repo", "net receivable", "notes:", "note :",
+    "reverse repo", "net receivable",
 )
+
+SKIP_ROW_PATTERNS = TOTAL_ROW_PATTERNS + NON_EQUITY_PATTERNS
 
 UNIT_SCALE_TO_CRORE = {
     "crore": 1.0, "cr.": 1.0, "cr": 1.0, "crs": 1.0,
@@ -100,6 +107,13 @@ def extract_as_of(rows: list[list], max_scan: int = 12) -> str:
 
 def is_isin(v: object) -> bool:
     return bool(ISIN_RE.match(str(v or "").strip().upper()))
+
+
+def is_total_row(company: str) -> bool:
+    c = norm(company)
+    if not c:
+        return True
+    return any(p in c for p in TOTAL_ROW_PATTERNS)
 
 
 def looks_like_total(company: str) -> bool:
@@ -166,7 +180,8 @@ class PortfolioAdapter:
         if s in ("", "-", "--", "NA", "N.A.", "nil", "Nil"):
             return 0.0
         try:
-            return float(s)
+            val = float(s)
+            return val if math.isfinite(val) else 0.0
         except ValueError:
             return 0.0
 
@@ -187,7 +202,7 @@ class PortfolioAdapter:
 
             company = str(cell("company") or "").strip()
             isin = str(cell("isin") or "").strip().upper()
-            if looks_like_total(company):
+            if is_total_row(company):
                 continue
             if not is_isin(isin):
                 self.skipped_no_isin += 1

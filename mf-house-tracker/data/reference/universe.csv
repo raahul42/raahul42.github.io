@@ -1,11 +1,8 @@
 isin,symbol,name,industry,index
 INE466L01038,360ONE,360 ONE WAM Ltd.,Financial Services,midcap150
-INE470A01017,3MINDIA,3M India Ltd.,Diversified,midcap150
-INE012A01025,ACC,ACC Ltd.,Construction Materials,midcap150
 INE212H01026,AIAENG,AIA Engineering Ltd.,Capital Goods,midcap150
 INE702C01027,APLAPOLLO,APL Apollo Tubes Ltd.,Capital Goods,midcap150
 INE949L01017,AUBANK,AU Small Finance Bank Ltd.,Financial Services,midcap150
-INE699H01024,AWL,AWL Agri Business Ltd.,Fast Moving Consumer Goods,midcap150
 INE358A01014,ABBOTINDIA,Abbott India Ltd.,Healthcare,midcap150
 INE399L01023,ATGL,Adani Total Gas Ltd.,Oil Gas & Consumable Fuels,midcap150
 INE674K01013,ABCAPITAL,Aditya Birla Capital Ltd.,Financial Services,midcap150
@@ -13,12 +10,11 @@ INE031B01049,AJANTPHARM,Ajanta Pharmaceuticals Ltd.,Healthcare,midcap150
 INE540L01014,ALKEM,Alkem Laboratories Ltd.,Healthcare,midcap150
 INE0CZ201020,ANTHEM,Anthem Biosciences Ltd.,Healthcare,midcap150
 INE372A01015,APARINDS,Apar Industries Ltd.,Capital Goods,midcap150
-INE438A01022,APOLLOTYRE,Apollo Tyres Ltd.,Automobile and Auto Components,midcap150
 INE208A01029,ASHOKLEY,Ashok Leyland Ltd.,Capital Goods,midcap150
+INE914M01019,ASTERDM,Aster DM Quality Care Ltd.,Healthcare,midcap150
 INE006I01046,ASTRAL,Astral Ltd.,Capital Goods,midcap150
 INE406A01037,AUROPHARMA,Aurobindo Pharma Ltd.,Healthcare,midcap150
 INE206F01022,AIIL,Authum Investment & Infrastructure Ltd.,Financial Services,midcap150
-INE118H01025,BSE,BSE Ltd.,Financial Services,midcap150
 INE377Y01014,BAJAJHFL,Bajaj Housing Finance Ltd.,Financial Services,midcap150
 INE787D01026,BALKRISIND,Balkrishna Industries Ltd.,Automobile and Auto Components,midcap150
 INE084A01016,BANKINDIA,Bank of India,Financial Services,midcap150
@@ -40,11 +36,13 @@ INE169A01031,COROMANDEL,Coromandel International Ltd.,Chemicals,midcap150
 INE016A01026,DABUR,Dabur India Ltd.,Fast Moving Consumer Goods,midcap150
 INE00R701025,DALBHARAT,Dalmia Bharat Ltd.,Construction Materials,midcap150
 INE935N01020,DIXON,Dixon Technologies (India) Ltd.,Consumer Durables,midcap150
+INE041025011,EMBASSY,EMBASSY OFFICE PARKS REIT,Realty,midcap150
 INE913H01037,ENDURANCE,Endurance Technologies Ltd.,Automobile and Auto Components,midcap150
 INE042A01014,ESCORTS,Escorts Kubota Ltd.,Capital Goods,midcap150
 INE302A01020,EXIDEIND,Exide Industries Ltd.,Automobile and Auto Components,midcap150
 INE388Y01029,NYKAA,FSN E-Commerce Ventures Ltd.,Consumer Services,midcap150
 INE171A01029,FEDERALBNK,Federal Bank Ltd.,Financial Services,midcap150
+INE188A01015,FACT,Fertilisers and Chemicals Travancore Ltd.,Chemicals,midcap150
 INE061F01013,FORTIS,Fortis Healthcare Ltd.,Healthcare,midcap150
 INE200A01026,GVT&D,GE Vernova T&D India Ltd.,Capital Goods,midcap150
 INE776C01039,GMRAIRPORT,GMR Airports Ltd.,Services,midcap150
@@ -60,16 +58,17 @@ INE756I01012,HDBFS,HDB Financial Services Ltd.,Financial Services,midcap150
 INE176B01034,HAVELLS,Havells India Ltd.,Consumer Durables,midcap150
 INE158A01026,HEROMOTOCO,Hero MotoCorp Ltd.,Automobile and Auto Components,midcap150
 INE093A01041,HEXT,Hexaware Technologies Ltd.,Information Technology,midcap150
+INE531E01026,HINDCOPPER,Hindustan Copper Ltd.,Metals & Mining,midcap150
 INE094A01015,HINDPETRO,Hindustan Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,midcap150
-INE07Y701011,POWERINDIA,Hitachi Energy India Ltd.,Capital Goods,midcap150
-INE671A01010,HONAUT,Honeywell Automation India Ltd.,Capital Goods,midcap150
 INE031A01017,HUDCO,Housing & Urban Development Corporation Ltd.,Financial Services,midcap150
+INE726G01019,ICICILIFE,ICICI Life Insurance Ltd.,Financial Services,midcap150
 INE765G01017,ICICIGI,ICICI Lombard General Insurance Company Ltd.,Financial Services,midcap150
 INE346A01027,ICICIAMC,ICICI Prudential Asset Management Company Ltd.,Financial Services,midcap150
-INE726G01019,ICICIPRULI,ICICI Prudential Life Insurance Company Ltd.,Financial Services,midcap150
 INE092T01019,IDFCFIRSTB,IDFC First Bank Ltd.,Financial Services,midcap150
 INE379A01028,ITCHOTELS,ITC Hotels Ltd.,Consumer Services,midcap150
 INE562A01011,INDIANB,Indian Bank,Financial Services,midcap150
+INE053A01029,INDHOTEL,Indian Hotels Co. Ltd.,Consumer Services,midcap150
+INE565A01014,IOB,Indian Overseas Bank,Financial Services,midcap150
 INE335Y01020,IRCTC,Indian Railway Catering And Tourism Corporation Ltd.,Consumer Services,midcap150
 INE202E01016,IREDA,Indian Renewable Energy Development Agency Ltd.,Financial Services,midcap150
 INE121J01017,INDUSTOWER,Indus Towers Ltd.,Telecommunication,midcap150
@@ -83,7 +82,6 @@ INE220G01021,JSL,Jindal Stainless Ltd.,Metals & Mining,midcap150
 INE797F01020,JUBLFOOD,Jubilant Foodworks Ltd.,Consumer Services,midcap150
 INE930H01031,KPRMILL,K.P.R. Mill Ltd.,Textiles,midcap150
 INE878B01027,KEI,KEI Industries Ltd.,Capital Goods,midcap150
-INE04I401011,KPITTECH,KPIT Technologies Ltd.,Information Technology,midcap150
 INE303R01014,KALYANKJIL,Kalyan Jewellers India Ltd.,Consumer Durables,midcap150
 INE498L01015,LTF,L&T Finance Ltd.,Financial Services,midcap150
 INE010V01017,LTTS,L&T Technology Services Ltd.,Information Technology,midcap150
@@ -94,12 +92,14 @@ INE956O01016,LENSKART,Lenskart Solutions Ltd.,Consumer Services,midcap150
 INE0J1Y01017,LICI,Life Insurance Corporation of India,Financial Services,midcap150
 INE473A01011,LINDEINDIA,Linde India Ltd.,Chemicals,midcap150
 INE281B01032,LLOYDSME,Lloyds Metals And Energy Ltd.,Metals & Mining,midcap150
+INE670K01029,LODHA,Lodha Developers Ltd.,Realty,midcap150
 INE326A01037,LUPIN,Lupin Ltd.,Healthcare,midcap150
 INE883A01011,MRF,MRF Ltd.,Automobile and Auto Components,midcap150
 INE774D01024,M&MFIN,Mahindra & Mahindra Financial Services Ltd.,Financial Services,midcap150
 INE634S01028,MANKIND,Mankind Pharma Ltd.,Healthcare,midcap150
 INE196A01026,MARICO,Marico Ltd.,Fast Moving Consumer Goods,midcap150
 INE180A01020,MFSL,Max Financial Services Ltd.,Financial Services,midcap150
+INE0VDM01015,MEESHO,Meesho Ltd.,Consumer Services,midcap150
 INE338I01027,MOTILALOFS,Motilal Oswal Financial Services Ltd.,Financial Services,midcap150
 INE356A01018,MPHASIS,MphasiS Ltd.,Information Technology,midcap150
 INE745G01043,MCX,Multi Commodity Exchange of India Ltd.,Financial Services,midcap150
@@ -107,6 +107,7 @@ INE848E01016,NHPC,NHPC Ltd.,Power,midcap150
 INE589A01014,NLCINDIA,NLC India Ltd.,Power,midcap150
 INE584A01023,NMDC,NMDC Ltd.,Metals & Mining,midcap150
 INE0ONG01011,NTPCGREEN,NTPC Green Energy Ltd.,Power,midcap150
+INE410P01011,NH,Narayana Hrudayalaya Ltd.,Healthcare,midcap150
 INE139A01034,NATIONALUM,National Aluminium Co. Ltd.,Metals & Mining,midcap150
 INE298J01013,NAM-INDIA,Nippon Life India Asset Management Ltd.,Financial Services,midcap150
 INE093I01010,OBEROIRLTY,Oberoi Realty Ltd.,Realty,midcap150
@@ -120,48 +121,48 @@ INE619A01035,PATANJALI,Patanjali Foods Ltd.,Fast Moving Consumer Goods,midcap150
 INE262H01021,PERSISTENT,Persistent Systems Ltd.,Information Technology,midcap150
 INE347G01014,PETRONET,Petronet LNG Ltd.,Oil Gas & Consumable Fuels,midcap150
 INE211B01039,PHOENIXLTD,Phoenix Mills Ltd.,Realty,midcap150
-INE455K01017,POLYCAB,Polycab India Ltd.,Capital Goods,midcap150
+INE202B01038,PIRAMALFIN,Piramal Finance Ltd.,Financial Services,midcap150
 INE0BS701011,PREMIERENE,Premier Energies Ltd.,Capital Goods,midcap150
 INE811K01011,PRESTIGE,Prestige Estates Projects Ltd.,Realty,midcap150
+INE020B01018,RECLTD,REC Ltd.,Financial Services,midcap150
 INE944F01028,RADICO,Radico Khaitan Ltd,Fast Moving Consumer Goods,midcap150
 INE415G01027,RVNL,Rail Vikas Nigam Ltd.,Construction,midcap150
 INE018E01016,SBICARD,SBI Cards and Payment Services Ltd.,Financial Services,midcap150
-INE002L01015,SJVN,SJVN Ltd.,Power,midcap150
 INE647A01010,SRF,SRF Ltd.,Chemicals,midcap150
 INE513A01022,SCHAEFFLER,Schaeffler India Ltd.,Automobile and Auto Components,midcap150
+INE070A01015,SHREECEM,Shree Cement Ltd.,Construction Materials,midcap150
 INE114A01011,SAIL,Steel Authority of India Ltd.,Metals & Mining,midcap150
 INE660A01013,SUNDARMFIN,Sundaram Finance Ltd.,Financial Services,midcap150
 INE195A01028,SUPREMEIND,Supreme Industries Ltd.,Capital Goods,midcap150
 INE040H01021,SUZLON,Suzlon Energy Ltd.,Capital Goods,midcap150
 INE00H001014,SWIGGY,Swiggy Ltd.,Consumer Services,midcap150
 INE151A01013,TATACOMM,Tata Communications Ltd.,Telecommunication,midcap150
-INE670A01012,TATAELXSI,Tata Elxsi Ltd.,Information Technology,midcap150
 INE672A01026,TATAINVEST,Tata Investment Corporation Ltd.,Financial Services,midcap150
-INE470Y01017,NIACL,The New India Assurance Company Ltd.,Financial Services,midcap150
 INE152A01029,THERMAX,Thermax Ltd.,Capital Goods,midcap150
 INE813H01021,TORNTPOWER,Torrent Power Ltd.,Power,midcap150
 INE974X01010,TIINDIA,Tube Investments of India Ltd.,Automobile and Auto Components,midcap150
 INE405E01023,UNOMINDA,UNO Minda Ltd.,Automobile and Auto Components,midcap150
 INE628A01036,UPL,UPL Ltd.,Chemicals,midcap150
 INE686F01025,UBL,United Breweries Ltd.,Fast Moving Consumer Goods,midcap150
+INE854D01024,UNITDSPR,United Spirits Ltd.,Fast Moving Consumer Goods,midcap150
 INE01EA01019,VMM,Vishal Mega Mart Ltd.,Consumer Services,midcap150
-INE669E01016,IDEA,Vodafone Idea Ltd.,Telecommunication,midcap150
 INE226A01021,VOLTAS,Voltas Ltd.,Consumer Durables,midcap150
 INE377N01017,WAAREEENER,Waaree Energies Ltd.,Capital Goods,midcap150
 INE528G01035,YESBANK,Yes Bank Ltd.,Financial Services,midcap150
+INE012A01025,ACC,ACC Ltd.,Construction Materials,smallcap250
 INE622W01025,ACMESOLAR,ACME Solar Holdings Ltd.,Power,smallcap250
+INE699H01024,AWL,AWL Agri Business Ltd.,Fast Moving Consumer Goods,smallcap250
 INE883F01010,AADHARHFC,Aadhar Housing Finance Ltd.,Financial Services,smallcap250
 INE769A01020,AARTIIND,Aarti Industries Ltd.,Chemicals,smallcap250
 INE216P01012,AAVAS,Aavas Financiers Ltd.,Financial Services,smallcap250
 INE731H01025,ACE,Action Construction Equipment Ltd.,Capital Goods,smallcap250
 INE00FF01025,ACUTAAS,Acutaas Chemicals Ltd.,Healthcare,smallcap250
-INE647O01011,ABFRL,Aditya Birla Fashion and Retail Ltd.,Consumer Services,smallcap250
-INE14LE01019,ABLBL,Aditya Birla Lifestyle Brands Ltd.,Consumer Services,smallcap250
 INE055A01016,ABREL,Aditya Birla Real Estate Ltd.,Realty,smallcap250
 INE404A01024,ABSLAMC,Aditya Birla Sun Life AMC Ltd.,Financial Services,smallcap250
 INE819V01029,CPPLUS,Aditya Infotech Ltd.,Capital Goods,smallcap250
 INE208C01025,AEGISLOG,Aegis Logistics Ltd.,Oil Gas & Consumable Fuels,smallcap250
 INE0INX01018,AEGISVOPAK,Aegis Vopak Terminals Ltd.,Oil Gas & Consumable Fuels,smallcap250
+INE0BWX01014,AETHER,Aether Industries Ltd.,Chemicals,smallcap250
 INE101I01011,AFCONS,Afcons Infrastructure Ltd.,Construction,smallcap250
 INE00WC01027,AFFLE,Affle 3i Ltd.,Information Technology,smallcap250
 INE552Z01027,ABDL,Allied Blenders and Distillers Ltd.,Fast Moving Consumer Goods,smallcap250
@@ -171,26 +172,26 @@ INE463V01026,ANANDRATHI,Anand Rathi Wealth Ltd.,Financial Services,smallcap250
 INE242C01024,ANANTRAJ,Anant Raj Ltd.,Realty,smallcap250
 INE732I01021,ANGELONE,Angel One Ltd.,Financial Services,smallcap250
 INE930P01018,ANURAS,Anupam Rasayan India Ltd.,Chemicals,smallcap250
+INE438A01022,APOLLOTYRE,Apollo Tyres Ltd.,Automobile and Auto Components,smallcap250
 INE852O01025,APTUS,Aptus Value Housing Finance India Ltd.,Financial Services,smallcap250
 INE439A01020,ASAHIINDIA,Asahi India Glass Ltd.,Automobile and Auto Components,smallcap250
-INE914M01019,ASTERDM,Aster DM Quality Care Ltd.,Healthcare,smallcap250
 INE0LEZ01016,ATHERENERG,Ather Energy Ltd.,Automobile and Auto Components,smallcap250
 INE100A01010,ATUL,Atul Ltd.,Chemicals,smallcap250
+INE871C01038,AVANTIFEED,Avanti Feeds Ltd.,Fast Moving Consumer Goods,smallcap250
+INE02IJ01035,AZAD,Azad Engineering Ltd.,Capital Goods,smallcap250
 INE258A01024,BEML,BEML Ltd.,Capital Goods,smallcap250
 INE153T01027,BLS,BLS International Services Ltd.,Consumer Services,smallcap250
+INE2OVN25015,BAGMANE,Bagmane Prime Office REIT,Realty,smallcap250
 INE119A01028,BALRAMCHIN,Balrampur Chini Mills Ltd.,Fast Moving Consumer Goods,smallcap250
 INE545U01014,BANDHANBNK,Bandhan Bank Ltd.,Financial Services,smallcap250
 INE176A01028,BATAINDIA,Bata India Ltd.,Consumer Durables,smallcap250
-INE462A01022,BAYERCROP,Bayer Cropscience Ltd.,Chemicals,smallcap250
 INE894V01022,BELRISE,Belrise Industries Ltd.,Automobile and Auto Components,smallcap250
-INE00E101023,BIKAJI,Bikaji Foods International Ltd.,Fast Moving Consumer Goods,smallcap250
+INE05XR01022,BHARATCOAL,Bharat Coking Coal Ltd.,Oil Gas & Consumable Fuels,smallcap250
 INE836A01035,BSOFT,Birlasoft Ltd.,Information Technology,smallcap250
-INE233B01017,BLUEDART,Blue Dart Express Ltd.,Services,smallcap250
-INE0KBH01020,BLUEJET,Blue Jet Healthcare Ltd.,Healthcare,smallcap250
-INE050A01025,BBTC,Bombay Burmah Trading Corporation Ltd.,Fast Moving Consumer Goods,smallcap250
+INE676A01027,BBOX,Black Box Ltd.,Information Technology,smallcap250
 INE02RE01045,FIRSTCRY,Brainbees Solutions Ltd.,Consumer Services,smallcap250
 INE791I01019,BRIGADE,Brigade Enterprises Ltd.,Realty,smallcap250
-INE0BV301023,MAPMYINDIA,C.E. Info Systems Ltd.,Information Technology,smallcap250
+INE0FDU25010,BIRET,Brookfield India Real Estate Trust,Realty,smallcap250
 INE421D01022,CCL,CCL Products (I) Ltd.,Fast Moving Consumer Goods,smallcap250
 INE486A01021,CESC,CESC Ltd.,Power,smallcap250
 INE536H01010,CIEINDIA,CIE Automotive India Ltd.,Automobile and Auto Components,smallcap250
@@ -205,12 +206,13 @@ INE482A01020,CEATLTD,Ceat Ltd.,Automobile and Auto Components,smallcap250
 INE686A01026,CEMPRO,Cemindia Projects Ltd.,Construction,smallcap250
 INE483A01010,CENTRALBK,Central Bank of India,Financial Services,smallcap250
 INE736A01011,CDSL,Central Depository Services (India) Ltd.,Financial Services,smallcap250
-INE427F01016,CHALET,Chalet Hotels Ltd.,Consumer Services,smallcap250
+INE05HV01027,CMPDI,Central Mine Planning & Design Institute Ltd.,Services,smallcap250
 INE085A01013,CHAMBLFERT,Chambal Fertilizers & Chemicals Ltd.,Chemicals,smallcap250
 INE178A01016,CHENNPETRO,Chennai Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,smallcap250
 INE102B01014,CHOICEIN,Choice International Ltd.,Financial Services,smallcap250
 INE149A01033,CHOLAHLDNG,Cholamandalam Financial Holdings Ltd.,Financial Services,smallcap250
 INE491A01021,CUB,City Union Bank Ltd.,Financial Services,smallcap250
+INE647U01026,CLEANMAX,Clean Max Enviro Energy Solutions Ltd.,Power,smallcap250
 INE227W01023,CLEAN,Clean Science and Technology Ltd.,Chemicals,smallcap250
 INE03QK01018,COHANCE,Cohance Lifesciences Ltd.,Healthcare,smallcap250
 INE596I01020,CAMS,Computer Age Management Services Ltd.,Financial Services,smallcap250
@@ -218,8 +220,8 @@ INE338H01029,CONCORDBIO,Concord Biotech Ltd.,Healthcare,smallcap250
 INE00LO01017,CRAFTSMAN,Craftsman Automation Ltd.,Automobile and Auto Components,smallcap250
 INE741K01010,CREDITACC,CreditAccess Grameen Ltd.,Financial Services,smallcap250
 INE299U01018,CROMPTON,Crompton Greaves Consumer Electricals Ltd.,Consumer Durables,smallcap250
+INE509F01029,CUPID,Cupid Ltd.,Fast Moving Consumer Goods,smallcap250
 INE136B01020,CYIENT,Cyient Ltd.,Information Technology,smallcap250
-INE499A01024,DCMSHRIRAM,DCM Shriram Ltd.,Diversified,smallcap250
 INE321T01012,DOMS,DOMS Industries Ltd.,Fast Moving Consumer Goods,smallcap250
 INE0IX101010,DATAPATTNS,Data Patterns (India) Ltd.,Capital Goods,smallcap250
 INE501A01019,DEEPAKFERT,Deepak Fertilisers & Petrochemicals Corp. Ltd.,Chemicals,smallcap250
@@ -235,42 +237,39 @@ INE548C01032,EMAMILTD,Emami Ltd.,Fast Moving Consumer Goods,smallcap250
 INE168P01015,EMCURE,Emcure Pharmaceuticals Ltd.,Healthcare,smallcap250
 INE1C6T01020,EMMVEE,Emmvee Photovoltaic Power Ltd.,Capital Goods,smallcap250
 INE510A01028,ENGINERSIN,Engineers India Ltd.,Construction,smallcap250
-INE406M01024,ERIS,Eris Lifesciences Ltd.,Healthcare,smallcap250
-INE188A01015,FACT,Fertilisers and Chemicals Travancore Ltd.,Chemicals,smallcap250
 INE235A01022,FINCABLES,Finolex Cables Ltd.,Capital Goods,smallcap250
 INE684F01012,FSL,Firstsource Solutions Ltd.,Services,smallcap250
 INE128S01021,FIVESTAR,Five-Star Business Finance Ltd.,Financial Services,smallcap250
 INE451A01017,FORCEMOT,Force Motors Ltd.,Automobile and Auto Components,smallcap250
+INE212S01015,FRACTAL,Fractal Analytics Ltd.,Information Technology,smallcap250
 INE524A01029,GABRIEL,Gabriel India Ltd.,Automobile and Auto Components,smallcap250
 INE297H01019,GALLANTT,Gallantt Ispat Ltd.,Capital Goods,smallcap250
 INE382Z01011,GRSE,Garden Reach Shipbuilders & Engineers Ltd.,Capital Goods,smallcap250
 INE322A01010,GILLETTE,Gillette India Ltd.,Fast Moving Consumer Goods,smallcap250
 INE068V01023,GLAND,Gland Pharma Ltd.,Healthcare,smallcap250
-INE03JT01014,GODIGIT,Go Digit General Insurance Ltd.,Financial Services,smallcap250
 INE177H01039,GPIL,Godawari Power & Ispat Ltd.,Capital Goods,smallcap250
 INE101D01020,GRANULES,Granules India Ltd.,Healthcare,smallcap250
 INE371A01025,GRAPHITE,Graphite India Ltd.,Capital Goods,smallcap250
 INE024L01027,GRAVITA,Gravita India Ltd.,Metals & Mining,smallcap250
 INE017A01032,GESHIP,Great Eastern Shipping Co. Ltd.,Services,smallcap250
 INE131A01031,GMDCLTD,Gujarat Mineral Development Corporation Ltd.,Metals & Mining,smallcap250
-INE545A01024,HEG,H.E.G. Ltd.,Capital Goods,smallcap250
 INE292B01021,HBLENGINE,HBL Engineering Ltd.,Capital Goods,smallcap250
+INE545A01024,HEGAM,HEG Advanced Materials Ltd.,Capital Goods,smallcap250
 INE548A01028,HFCL,HFCL Ltd.,Telecommunication,smallcap250
 INE019C01026,HSCL,Himadri Speciality Chemical Ltd.,Chemicals,smallcap250
-INE531E01026,HINDCOPPER,Hindustan Copper Ltd.,Metals & Mining,smallcap250
 INE481N01025,HOMEFIRST,Home First Finance Company India Ltd.,Financial Services,smallcap250
 INE0J5401028,HONASA,Honasa Consumer Ltd.,Fast Moving Consumer Goods,smallcap250
+INE671A01010,HONAUT,Honeywell Automation India Ltd.,Capital Goods,smallcap250
 INE008A01015,IDBI,IDBI Bank Ltd.,Financial Services,smallcap250
 INE039A01010,IFCI,IFCI Ltd.,Financial Services,smallcap250
 INE530B01024,IIFL,IIFL Finance Ltd.,Financial Services,smallcap250
+INE616N01034,INOXINDIA,INOX India Ltd.,Capital Goods,smallcap250
 INE821I01022,IRB,IRB Infrastructure Developers Ltd.,Construction,smallcap250
 INE962Y01021,IRCON,IRCON International Ltd.,Construction,smallcap250
 INE248A01017,ITI,ITI Ltd.,Telecommunication,smallcap250
-INE065X01017,INDGN,Indegene Ltd.,Healthcare,smallcap250
 INE383A01012,INDIACEM,India Cements Ltd.,Construction Materials,smallcap250
 INE933S01016,INDIAMART,Indiamart Intermesh Ltd.,Consumer Services,smallcap250
 INE022Q01020,IEX,Indian Energy Exchange Ltd.,Financial Services,smallcap250
-INE565A01014,IOB,Indian Overseas Bank,Financial Services,smallcap250
 INE203G01027,IGL,Indraprastha Gas Ltd.,Oil Gas & Consumable Fuels,smallcap250
 INE066P01011,INOXWIND,Inox Wind Ltd.,Capital Goods,smallcap250
 INE306R01017,INTELLECT,Intellect Design Arena Ltd.,Information Technology,smallcap250
@@ -280,45 +279,41 @@ INE927D01051,JBMA,JBM Auto Ltd.,Automobile and Auto Components,smallcap250
 INE573A01042,JKTYRE,JK Tyre & Industries Ltd.,Automobile and Auto Components,smallcap250
 INE780C01023,JMFINANCIL,JM Financial Ltd.,Financial Services,smallcap250
 INE718I01012,JSWCEMENT,JSW Cement Ltd.,Construction Materials,smallcap250
-INE133A01011,JSWDULUX,JSW Dulux Ltd.,Consumer Durables,smallcap250
 INE0YD401026,JAINREC,Jain Resource Recycling Ltd.,Metals & Mining,smallcap250
 INE351F01018,JPPOWER,Jaiprakash Power Ventures Ltd.,Power,smallcap250
 INE168A01041,J&KBANK,Jammu & Kashmir Bank Ltd.,Financial Services,smallcap250
 INE324A01032,JINDALSAW,Jindal Saw Ltd.,Capital Goods,smallcap250
 INE0BY001018,JUBLINGREA,Jubilant Ingrevia Ltd.,Chemicals,smallcap250
-INE700A01033,JUBLPHARMA,Jubilant Pharmova Ltd.,Healthcare,smallcap250
 INE209L01016,JWL,Jupiter Wagons Ltd.,Capital Goods,smallcap250
 INE980O01024,JYOTICNC,Jyoti CNC Automation Ltd.,Capital Goods,smallcap250
+INE04I401011,KPITTECH,KPIT Technologies Ltd.,Information Technology,smallcap250
+INE999A01023,KSB,KSB Ltd.,Capital Goods,smallcap250
 INE217B01036,KAJARIACER,Kajaria Ceramics Ltd.,Consumer Durables,smallcap250
 INE220B01022,KPIL,Kalpataru Projects International Ltd.,Construction,smallcap250
 INE036D01028,KARURVYSYA,Karur Vysya Bank Ltd.,Financial Services,smallcap250
 INE918Z01012,KAYNES,Kaynes Technology India Ltd.,Capital Goods,smallcap250
 INE389H01022,KEC,Kec International Ltd.,Construction,smallcap250
 INE138Y01010,KFINTECH,Kfin Technologies Ltd.,Financial Services,smallcap250
+INE732A01036,KIRLOSBROS,Kirloskar Brothers Ltd.,Capital Goods,smallcap250
 INE146L01010,KIRLOSENG,Kirloskar Oil Eng Ltd.,Capital Goods,smallcap250
 INE967H01025,KIMS,Krishna Institute of Medical Sciences Ltd.,Healthcare,smallcap250
 INE818H01020,LTFOODS,LT Foods Ltd.,Fast Moving Consumer Goods,smallcap250
-INE0I7C01011,LATENTVIEW,Latent View Analytics Ltd.,Information Technology,smallcap250
-INE0AQ201015,THELEELA,Leela Palaces Hotels & Resorts Ltd.,Consumer Services,smallcap250
 INE970X01018,LEMONTREE,Lemon Tree Hotels Ltd.,Consumer Services,smallcap250
 INE123F01029,MMTC,MMTC Ltd.,Services,smallcap250
+INE864I01014,MTARTECH,MTAR Technologies Ltd.,Capital Goods,smallcap250
 INE002S01010,MGL,Mahanagar Gas Ltd.,Oil Gas & Consumable Fuels,smallcap250
 INE522D01027,MANAPPURAM,Manappuram Finance Ltd.,Financial Services,smallcap250
 INE103A01014,MRPL,Mangalore Refinery & Petrochemicals Ltd.,Oil Gas & Consumable Fuels,smallcap250
-INE0VDM01015,MEESHO,Meesho Ltd.,Consumer Services,smallcap250
 INE842C01021,MINDACORP,Minda Corporation Ltd.,Automobile and Auto Components,smallcap250
 INE0FS801015,MSUMI,Motherson Sumi Wiring India Ltd.,Automobile and Auto Components,smallcap250
 INE987B01026,NATCOPHARM,NATCO Pharma Ltd.,Healthcare,smallcap250
 INE095N01031,NBCC,NBCC (India) Ltd.,Construction,smallcap250
 INE868B01028,NCC,NCC Ltd.,Construction,smallcap250
 INE0NNS01018,NSLNISP,NMDC Steel Ltd.,Metals & Mining,smallcap250
-INE410P01011,NH,Narayana Hrudayalaya Ltd.,Healthcare,smallcap250
 INE725A01030,NAVA,Nava Ltd.,Power,smallcap250
 INE048G01026,NAVINFLUOR,Navin Fluorine International Ltd.,Chemicals,smallcap250
 INE0NT901020,NETWEB,Netweb Technologies India Ltd.,Information Technology,smallcap250
 INE794A01010,NEULANDLAB,Neuland Laboratories Ltd.,Healthcare,smallcap250
-INE619B01017,NEWGEN,Newgen Software Technologies Ltd.,Information Technology,smallcap250
-INE995S01015,NIVABUPA,Niva Bupa Health Insurance Company Ltd.,Financial Services,smallcap250
 INE531F01023,NUVAMA,Nuvama Wealth Management Ltd.,Financial Services,smallcap250
 INE118D01016,NUVOCO,Nuvoco Vistas Corporation Ltd.,Construction Materials,smallcap250
 INE0LXG01040,OLAELEC,Ola Electric Mobility Ltd.,Automobile and Auto Components,smallcap250
@@ -330,14 +325,13 @@ INE572E01012,PNBHOUSING,PNB Housing Finance Ltd.,Financial Services,smallcap250
 INE596F01018,PTCIL,PTC Industries Ltd.,Capital Goods,smallcap250
 INE191H01014,PVRINOX,PVR INOX Ltd.,Media Entertainment & Publication,smallcap250
 INE088F01024,PARADEEP,Paradeep Phosphates Ltd.,Chemicals,smallcap250
-INE182A01018,PFIZER,Pfizer Ltd.,Healthcare,smallcap250
 INE0LP301011,PWL,Physicswallah Ltd.,Consumer Services,smallcap250
 INE15B701018,PINELABS,Pine Labs Ltd.,Financial Services,smallcap250
-INE202B01038,PIRAMALFIN,Piramal Finance Ltd.,Financial Services,smallcap250
 INE0DK501011,PPLPHARMA,Piramal Pharma Ltd.,Healthcare,smallcap250
 INE205C01021,POLYMED,Poly Medicure Ltd.,Healthcare,smallcap250
 INE511C01022,POONAWALLA,Poonawalla Fincorp Ltd.,Financial Services,smallcap250
 INE367G01038,PFOCUS,Prime Focus Ltd.,Media Entertainment & Publication,smallcap250
+INE959A01019,PRIVISCL,Privi Speciality Chemicals Ltd.,Chemicals,smallcap250
 INE777K01022,RRKABEL,R R Kabel Ltd.,Capital Goods,smallcap250
 INE976G01028,RBLBANK,RBL Bank Ltd.,Financial Services,smallcap250
 INE743M01012,RHIM,RHI MAGNESITA INDIA LTD.,Capital Goods,smallcap250
@@ -347,40 +341,43 @@ INE961O01016,RAINBOW,Rainbow Childrens Medicare Ltd.,Healthcare,smallcap250
 INE399G01023,RKFORGE,Ramkrishna Forgings Ltd.,Automobile and Auto Components,smallcap250
 INE891D01026,REDINGTON,Redington Ltd.,Services,smallcap250
 INE614G01033,RPOWER,Reliance Power Ltd.,Power,smallcap250
-INE423Y01016,SBFC,SBFC Finance Ltd.,Financial Services,smallcap250
+INE506V01022,RUBICON,Rubicon Research Ltd.,Healthcare,smallcap250
+INE002L01015,SJVN,SJVN Ltd.,Power,smallcap250
+INE526E01018,SHRIPISTON,SPR Auto Technologies Ltd.,Automobile and Auto Components,smallcap250
 INE0W2G01015,SAGILITY,Sagility Ltd.,Information Technology,smallcap250
 INE570L01029,SAILIFE,Sai Life Sciences Ltd.,Healthcare,smallcap250
 INE148I01020,SAMMAANCAP,Sammaan Capital Ltd.,Financial Services,smallcap250
-INE806T01020,SAPPHIRE,Sapphire Foods India Ltd.,Consumer Services,smallcap250
+INE953O01021,SANSERA,Sansera Engineering Ltd.,Automobile and Auto Components,smallcap250
 INE385C01021,SARDAEN,Sarda Energy and Minerals Ltd.,Metals & Mining,smallcap250
-INE979A01025,SAREGAMA,Saregama India Ltd,Media Entertainment & Publication,smallcap250
 INE839M01018,SCHNEIDER,Schneider Electric Infrastructure Ltd.,Capital Goods,smallcap250
 INE109A01011,SCI,Shipping Corporation of India Ltd.,Services,smallcap250
 INE810G01011,SHYAMMETL,Shyam Metalics and Energy Ltd.,Capital Goods,smallcap250
 INE903U01023,SIGNATURE,Signatureglobal (India) Ltd.,Realty,smallcap250
 INE671H01015,SOBHA,Sobha Ltd.,Realty,smallcap250
 INE073K01018,SONACOMS,Sona BLW Precision Forgings Ltd.,Automobile and Auto Components,smallcap250
-INE269A01021,SONATSOFTW,Sonata Software Ltd.,Information Technology,smallcap250
 INE575P01011,STARHEALTH,Star Health and Allied Insurance Company Ltd.,Financial Services,smallcap250
+INE089C01029,STLTECH,Sterlite Technologies Ltd.,Telecommunication,smallcap250
 INE258G01013,SUMICHEM,Sumitomo Chemical India Ltd.,Chemicals,smallcap250
 INE424H01027,SUNTV,Sun TV Network Ltd.,Media Entertainment & Publication,smallcap250
-INE663A01033,SPLPETRO,Supreme Petrochem Ltd.,Chemicals,smallcap250
 INE665A01038,SWANCORP,Swan Corp Ltd.,Chemicals,smallcap250
 INE398R01022,SYNGENE,Syngene International Ltd.,Healthcare,smallcap250
 INE0DYJ01015,SYRMA,Syrma SGS Technology Ltd.,Capital Goods,smallcap250
 INE673O01025,TBOTEK,TBO Tek Ltd.,Consumer Services,smallcap250
+INE419M01035,TDPOWERSYS,TD Power Systems Ltd.,Capital Goods,smallcap250
 INE092A01019,TATACHEM,Tata Chemicals Ltd.,Chemicals,smallcap250
+INE670A01012,TATAELXSI,Tata Elxsi Ltd.,Information Technology,smallcap250
 INE142M01025,TATATECH,Tata Technologies Ltd.,Information Technology,smallcap250
 INE517B01013,TTML,Tata Teleservices (Maharashtra) Ltd.,Telecommunication,smallcap250
 INE285K01026,TECHNOE,Techno Electric & Engineering Company Ltd.,Construction,smallcap250
 INE011K01018,TEGA,Tega Industries Ltd.,Capital Goods,smallcap250
 INE010J01012,TEJASNET,Tejas Networks Ltd.,Telecommunication,smallcap250
 INE19RI01016,TENNIND,Tenneco Clean Air India Ltd.,Automobile and Auto Components,smallcap250
+INE085J01014,THANGAMAYL,Thangamayil Jewellery Ltd.,Consumer Durables,smallcap250
+INE470Y01017,NIACL,The New India Assurance Company Ltd.,Financial Services,smallcap250
 INE331A01037,RAMCOCEM,The Ramco Cements Ltd.,Construction Materials,smallcap250
 INE325A01013,TIMKEN,Timken India Ltd.,Capital Goods,smallcap250
 INE615H01020,TITAGARH,Titagarh Rail Systems Ltd.,Capital Goods,smallcap250
 INE763I01026,TARIL,Transformers And Rectifiers (India) Ltd.,Capital Goods,smallcap250
-INE103V01028,TRAVELFOOD,Travel Food Services Ltd.,Consumer Services,smallcap250
 INE064C01022,TRIDENT,Trident Ltd.,Textiles,smallcap250
 INE152M01016,TRITURBINE,Triveni Turbine Ltd.,Capital Goods,smallcap250
 INE691A01018,UCOBANK,UCO Bank,Financial Services,smallcap250
@@ -388,6 +385,9 @@ INE094J01016,UTIAMC,UTI Asset Management Company Ltd.,Financial Services,smallca
 INE0CAZ01013,URBANCO,Urban Company Ltd.,Consumer Services,smallcap250
 INE228A01035,USHAMART,Usha Martin Ltd.,Capital Goods,smallcap250
 INE825A01020,VTL,Vardhman Textiles Ltd.,Textiles,smallcap250
+INE1CLE01013,VISL,Vedanta Iron and Steel Ltd.,Metals & Mining,smallcap250
+INE704J01044,VOGL,Vedanta Oil and Gas Ltd.,Oil Gas & Consumable Fuels,smallcap250
+INE694L01019,VEDPOWER,Vedanta Power Ltd.,Power,smallcap250
 INE043W01024,VIJAYA,Vijaya Diagnostic Centre Ltd.,Healthcare,smallcap250
 INE191B01025,WELCORP,Welspun Corp Ltd.,Capital Goods,smallcap250
 INE192B01031,WELSPUNLIV,Welspun Living Ltd.,Textiles,smallcap250

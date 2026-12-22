@@ -384,10 +384,12 @@ function wireSort(tableId,redraw){
 function sortRows(tableId,rows){
   const s=S.sort[tableId]; if(!s) return rows;
   return [...rows].sort((a,b)=>{
-    let x=a[s.k],y=b[s.k];
-    const xn=typeof x==='number', yn=typeof y==='number';
-    if(x===null||x===undefined) x=(yn?-Infinity:'');
-    if(y===null||y===undefined) y=(xn?-Infinity:'');
+    const x=a[s.k],y=b[s.k];
+    const xNil=x===null||x===undefined||x==='';
+    const yNil=y===null||y===undefined||y==='';
+    if(xNil&&yNil) return 0;
+    if(xNil) return 1;
+    if(yNil) return -1;
     if(typeof x==='string'&&typeof y==='string') return s.asc?x.localeCompare(y):y.localeCompare(x);
     return s.asc?x-y:y-x;
   });
@@ -403,7 +405,7 @@ function watchRows(){
     if(st&&p.status!==st) return false;
     if(ix&&p.index!==ix) return false;
     if(hideU&&p.status==='UNKNOWN') return false;
-    if(floor>0&&(p.pct_voting_capital===null||p.pct_voting_capital<floor)) return false;
+    if(!st&&floor>0&&(p.pct_voting_capital===null||p.pct_voting_capital<floor)) return false;
     if(q&&!((p.company||'')+' '+(p.amc||'')+' '+(p.symbol||'')).toLowerCase().includes(q)) return false;
     return true;
   });

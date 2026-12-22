@@ -86,6 +86,8 @@ def fetch_one(op, symbol: str, timeout: int = 20) -> dict | None:
                 payload = json.loads(_read(r).decode())
         except Exception:
             return None
+    if not isinstance(payload, dict):
+        return None
     info = payload.get("securityInfo") or {}
     price = (payload.get("priceInfo") or {}).get("lastPrice")
     issued = info.get("issuedSize")
@@ -145,13 +147,18 @@ def enrich_reference(
             continue
         got = fetch_one(op, u.symbol)
         if got:
+            prev_src = (prev.get("source") or "").strip()
+            quote_src = "NSE quote-equity securityInfo.issuedSize"
+            source = prev_src if quote_src in prev_src else (
+                f"{quote_src} | {prev_src}" if prev_src else quote_src
+            )
             existing[u.isin] = {
                 "isin": u.isin, "symbol": u.symbol, "name": u.name,
                 "shares_outstanding": f"{got['shares_outstanding']:.0f}",
                 "promoter_pct": prev.get("promoter_pct", ""),
                 "price": f"{got['price']:.2f}" if got["price"] else "",
                 "as_of": today,
-                "source": "NSE quote-equity securityInfo.issuedSize",
+                "source": source,
                 "notes": prev.get("notes", ""),
             }
             fetched += 1

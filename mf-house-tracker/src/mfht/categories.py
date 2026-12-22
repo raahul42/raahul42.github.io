@@ -51,7 +51,7 @@ def _pretty(name: str) -> str:
     """Strip plan/option noise for display without mangling the fund name."""
     out = name
     for junk in (" - Direct Plan", " - Regular Plan", " - Direct", " - Regular",
-                 " - Growth", " - Growth Option", " - IDCW", " Plan", " Option"):
+                 " - Growth Option", " - Growth", " - IDCW", " Plan", " Option"):
         out = out.replace(junk, "")
     return " ".join(out.split()).strip(" -")
 

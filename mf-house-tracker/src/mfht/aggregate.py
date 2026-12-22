@@ -214,13 +214,18 @@ def house_summary(positions: Iterable[HousePosition]) -> list[dict]:
     agg: dict[str, dict] = defaultdict(
         lambda: {"amc": "", "positions": 0, "BREACH": 0, "CRITICAL": 0,
                  "WARNING": 0, "WATCH": 0, "OK": 0, "UNKNOWN": 0,
-                 "max_pct": 0.0, "max_company": ""})
+                 "max_pct": None, "max_company": ""})
     for p in positions:
         row = agg[p.amc]
         row["amc"] = p.amc
         row["positions"] += 1
         row[p.status] = row.get(p.status, 0) + 1
-        if (p.pct_voting_capital or 0) > row["max_pct"]:
-            row["max_pct"] = p.pct_voting_capital or 0.0
+        if p.pct_voting_capital is not None and (
+            row["max_pct"] is None or p.pct_voting_capital > row["max_pct"]
+        ):
+            row["max_pct"] = p.pct_voting_capital
             row["max_company"] = p.company
-    return sorted(agg.values(), key=lambda r: -r["max_pct"])
+    return sorted(
+        agg.values(),
+        key=lambda r: (r["max_pct"] is None, -(r["max_pct"] or 0.0)),
+    )

@@ -75,3 +75,8 @@ class TestHeaderDetection:
         assert PortfolioAdapter.to_float("1,00,858.31") == pytest.approx(100858.31)
         assert PortfolioAdapter.to_float("(1,234)") == pytest.approx(-1234)
         assert PortfolioAdapter.to_float("-") == 0.0
+
+    def test_to_float_rejects_non_finite_values(self):
+        assert PortfolioAdapter.to_float("NaN") == 0.0
+        assert PortfolioAdapter.to_float("inf") == 0.0
+        assert PortfolioAdapter.to_float("-inf") == 0.0

@@ -114,6 +114,9 @@ def fetch_shareholding(symbol: str, timeout: int = 25) -> Shareholding | None:
     if not isinstance(records, list) or not records:
         return None
 
+    records = [r for r in records if isinstance(r, dict)]
+    if not records:
+        return None
     rec = sorted(records, key=lambda r: parse_nse_date(r.get("date", "")), reverse=True)[0]
     promoter = _num(rec.get("pr_and_prgrp"))
     public = _num(rec.get("public_val"))
@@ -181,11 +184,15 @@ def enrich_promoters(
                             f"!= 100 in {sh.quarter_end} filing; not stored")
         else:
             row["promoter_pct"] = f"{sh.promoter_pct:g}"
-            row["source"] = (f"{row['source'] + ' | ' if row.get('source') else ''}"
-                             f"NSE SHP {sh.quarter_end}: {sh.filing_url}")
+            if not (row.get("as_of") or "").strip() and sh.quarter_end:
+                row["as_of"] = sh.quarter_end
+            shp_tag = f"NSE SHP {sh.quarter_end}: {sh.filing_url}"
+            prev_src = (row.get("source") or "").strip()
+            if shp_tag not in prev_src:
+                row["source"] = f"{prev_src} | {shp_tag}" if prev_src else shp_tag
             if sh.employee_trust_pct:
-                row["notes"] = (f"{row.get('notes','') and row['notes'] + '; '}"
-                                f"employee trust {sh.employee_trust_pct:g}% (counted as public)")
+                note_prefix = f"{row['notes']}; " if (row.get("notes") or "").strip() else ""
+                row["notes"] = f"{note_prefix}employee trust {sh.employee_trust_pct:g}% (counted as public)"
             done += 1
 
         if i % 25 == 0:

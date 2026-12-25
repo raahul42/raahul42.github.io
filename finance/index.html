@@ -209,13 +209,145 @@
             bottom: 4%;
             left: -11%;
             transform: rotate(48deg);
-            opacity: 0.35;
+            opacity: 0.3;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .work-card {
+            position: relative;
+            z-index: 1;
         }
         @media (max-width: 700px) {
             .finance-works { padding: 10px 20px 80px; }
             .work-card { padding: 24px 22px; }
             .work-card h3 { font-size: 23px; }
             .ink-drop-works { display: none; }
+        }
+
+        /* ---- asset allocation ---- */
+        .finance-allocation {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 10px 24px 70px;
+            position: relative;
+        }
+        .finance-allocation > h2 {
+            font-family: 'IM Fell English', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(30px, 5vw, 42px);
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+        }
+        .alloc-meta {
+            font-family: 'Crimson Text', serif;
+            font-size: 15.5px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .alloc-meta-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+        .alloc-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 4px;
+            padding: 28px 32px;
+        }
+        .alloc-bar {
+            display: flex;
+            gap: 3px;
+            height: 16px;
+            width: 100%;
+            margin-bottom: 24px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .alloc-seg {
+            height: 100%;
+            min-width: 4px;
+            transition: opacity 0.2s ease;
+        }
+        .alloc-seg:hover { opacity: 0.8; }
+        .alloc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .alloc-row {
+            display: grid;
+            grid-template-columns: 12px 1fr auto;
+            gap: 12px;
+            align-items: baseline;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--card-border);
+        }
+        .alloc-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .alloc-swatch {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            align-self: center;
+        }
+        .alloc-name {
+            font-family: 'IM Fell English', Georgia, serif;
+            font-size: 20px;
+            color: var(--text);
+            line-height: 1.3;
+        }
+        .alloc-note {
+            display: block;
+            font-family: 'Crimson Text', serif;
+            font-size: 15.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .alloc-pct {
+            font-family: 'Special Elite', monospace;
+            font-size: 16px;
+            color: var(--text);
+            letter-spacing: 0.4px;
+        }
+        .alloc-empty {
+            text-align: center;
+            padding: 18px 8px;
+        }
+        .alloc-empty p {
+            font-family: 'Crimson Text', serif;
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .alloc-empty .alloc-hint {
+            font-family: 'Special Elite', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+            opacity: 0.65;
+            letter-spacing: 0.4px;
+            margin-bottom: 0;
+        }
+        .alloc-footnote {
+            font-family: 'Crimson Text', serif;
+            font-size: 14px;
+            color: var(--text-muted);
+            opacity: 0.65;
+            margin-top: 14px;
+        }
+        @media (max-width: 700px) {
+            .finance-allocation { padding: 10px 20px 56px; }
+            .alloc-card { padding: 22px 20px; }
+            .alloc-name { font-size: 18px; }
         }
     </style>
 </head>
@@ -241,6 +373,7 @@
             <li><a href="/now" class="nav-item">Now</a></li>
             <li><a href="/privacy" class="nav-item">Privacy</a></li>
             <li><a href="/finance" class="nav-item active">Finance</a></li>
+            <li><a href="/ai" class="nav-item">AI</a></li>
             <li class="nav-dropdown">
                 <a href="#" class="nav-item dropdown-trigger">Creating <i class="fa-solid fa-chevron-down fa-xs"></i></a>
                 <div class="dropdown-menu">
@@ -262,6 +395,17 @@
         <img src="../images/finance_construction.png" alt="Building wealth illustration" class="finance-illustration">
     </section>
 
+    <section class="finance-allocation" id="allocation">
+        <span class="works-label reveal">Snapshot</span>
+        <h2 class="reveal">Asset Allocation.</h2>
+        <div class="alloc-meta reveal" id="allocMeta">
+            <span class="alloc-meta-dot"></span>
+            <span>percentages only</span>
+        </div>
+        <div class="alloc-card reveal" id="allocCard"></div>
+        <p class="alloc-footnote reveal">Informational snapshot only. Not investment advice.</p>
+    </section>
+
     <section class="finance-works">
         <div class="ink-drop ink-drop-works"></div>
         <span class="works-label reveal">Things I've built</span>
@@ -275,7 +419,7 @@
             <p>So this one adds up every scheme in a fund house, divides by shares outstanding, and shows who has run out of headroom. It also tracks AUM by fund house and the largest funds in each category, because size is the thing that quietly turns an active fund into an expensive index fund.</p>
             <div class="work-meta">
                 <span>400 companies</span>
-                <span>Top 10 AMCs</span>
+                <span>55 AMCs (AMFI Q2)</span>
                 <span>Open source</span>
                 <span>Python + a static page</span>
             </div>
@@ -359,6 +503,52 @@
         const current = document.documentElement.getAttribute('data-theme') || 'dark';
         applyTheme(current === 'dark' ? 'light' : 'dark');
     }
+
+    // Current asset allocation (percentages only, no rupee amounts).
+    // Fill in objects like:
+    //   { label: 'Indian Equity', pct: 60, note: 'index funds + flexi cap' }
+    const ASSET_ALLOCATION_UPDATED = '';
+    const ASSET_ALLOCATION = [];
+    const ALLOC_COLORS = ['#8b1a1a', '#c47a2c', '#5c4a1e', '#4f6d5a', '#4a5c72', '#7b5e57'];
+
+    (function renderAllocation() {
+        const card = document.getElementById('allocCard');
+        const meta = document.getElementById('allocMeta');
+        const active = ASSET_ALLOCATION.filter(item => Number(item.pct) > 0);
+
+        if (ASSET_ALLOCATION_UPDATED) {
+            meta.innerHTML = `<span class="alloc-meta-dot"></span><span>percentages only &middot; last updated ${ASSET_ALLOCATION_UPDATED}</span>`;
+        }
+
+        if (!active.length) {
+            card.innerHTML = `
+                <div class="alloc-empty">
+                    <p>Percentages not published yet.</p>
+                    <p class="alloc-hint">work in progress</p>
+                </div>`;
+            return;
+        }
+
+        const total = active.reduce((sum, item) => sum + Number(item.pct), 0) || 1;
+        const bar = active.map((item, i) => {
+            const width = (Number(item.pct) / total * 100).toFixed(2);
+            const color = ALLOC_COLORS[i % ALLOC_COLORS.length];
+            return `<span class="alloc-seg" style="width:${width}%;background:${color};" title="${item.label}: ${item.pct}%"></span>`;
+        }).join('');
+
+        const rows = active.map((item, i) => {
+            const color = ALLOC_COLORS[i % ALLOC_COLORS.length];
+            const note = item.note ? `<span class="alloc-note">${item.note}</span>` : '';
+            return `
+                <div class="alloc-row">
+                    <span class="alloc-swatch" style="background:${color};"></span>
+                    <span class="alloc-name">${item.label}${note}</span>
+                    <span class="alloc-pct">${Number(item.pct)}%</span>
+                </div>`;
+        }).join('');
+
+        card.innerHTML = `<div class="alloc-bar">${bar}</div><div class="alloc-list">${rows}</div>`;
+    })();
 </script>
 
 </body>

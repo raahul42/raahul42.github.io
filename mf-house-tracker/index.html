@@ -90,10 +90,11 @@
   .controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
   input,select{background:var(--bg);border:1px solid var(--line);color:var(--ink);
     padding:8px 12px;border-radius:8px;font:inherit;font-size:14px;transition:border-color .15s}
-  input{min-width:250px}
+  input:not([type="checkbox"]){min-width:250px}
+  input[type="checkbox"]{min-width:0;width:auto;padding:0;margin:0}
   input::placeholder{color:var(--faint)}
   input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-weak)}
-  label.chk{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:7px;cursor:pointer}
+  label.chk{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap}
   select{cursor:pointer}
 
   .panel{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
@@ -125,7 +126,7 @@
   .bar i{display:block;height:100%;border-radius:4px}
 
   h2{font-size:18px;font-weight:700;margin:32px 0 8px;letter-spacing:-.3px}
-  .empty{padding:40px 20px;text-align:center;color:var(--faint);font-size:14px}
+  .empty{padding:40px 24px;text-align:center;color:var(--faint);font-size:14px;white-space:normal;line-height:1.65}
   .empty code{background:var(--surface-2);padding:2px 7px;border-radius:5px;font-size:12.5px}
 
   details{background:var(--surface);border:1px solid var(--line);border-radius:10px;
@@ -363,10 +364,10 @@ function barFor(p){
   const c=p>=9?'var(--red)':p>=8?'var(--amber)':p>=7?'var(--purple)':'var(--green)';
   return `<span class="bar" title="${p.toFixed(2)}% of the 10% cap"><i style="width:${w}%;background:${c}"></i></span>`;
 }
-function render(tableId,rows,cells,cols){
+function render(tableId,rows,cells,cols,emptyMsg){
   const tb=document.querySelector('#'+tableId+' tbody');
   if(!rows.length){
-    tb.innerHTML=`<tr><td colspan="${cols||12}" class="empty">Nothing to show.</td></tr>`;
+    tb.innerHTML=`<tr><td colspan="${cols||12}" class="empty">${emptyMsg||'Nothing to show.'}</td></tr>`;
     return;
   }
   tb.innerHTML=rows.map(cells).join('');
@@ -411,6 +412,10 @@ function watchRows(){
   });
 }
 function drawWatch(){
+  const all=S.d.positions||[];
+  const emptyMsg=!all.length&&!S.d.demo
+    ?'No monthly AMC portfolio workbooks loaded yet. Drop <code>.xlsx</code> disclosures in <code>data/downloads/</code> and run <code>python -m mfht parse data/downloads &amp;&amp; python -m mfht build</code>. Meanwhile, see <b>Fund Houses</b> for real AMFI quarterly AAUM across all '+((S.d.amc_aum||[]).length)+' AMCs.'
+    :'Nothing to show.';
   render('tw',sortRows('tw',watchRows()),p=>`<tr>
     <td class="l"><strong>${esc(p.company)||'—'}</strong>
       ${p.symbol?` <span class="sym">${esc(p.symbol)}</span>`:''}
@@ -422,9 +427,9 @@ function drawWatch(){
     <td${(p.headroom_cr??1)<0?' style="color:var(--red);font-weight:600"':''}>${fmt(p.headroom_cr)}</td>
     <td>${p.scheme_count||'—'}</td>
     <td>${fmt(p.market_value_cr)}</td>
-    <td><span class="pill ${p.status}">${p.status}</span></td></tr>`,9);
+    <td><span class="pill ${p.status}">${p.status}</span></td></tr>`,9,emptyMsg);
 
-  const all=S.d.positions||[], n=b=>all.filter(p=>p.status===b).length;
+  const n=b=>all.filter(p=>p.status===b).length;
   el('wcards').innerHTML=[
     ['Positions tracked',fmt(all.length),'fund house × company pairs'],
     ['At or over 10%',n('BREACH'),'the regulatory wall'],
@@ -539,11 +544,23 @@ fetch('data.json',{cache:'no-cache'}).then(r=>{
     el('banner').innerHTML='<b>Demo data.</b> These are synthetic <code>DEMOCO-n</code> companies '+
       'generated to exercise the interface — every number here is invented. Run the pipeline in the '+
       'repo to load real monthly disclosures.';
+  } else if(!n && (d.amc_aum||[]).length){
+    el('hdr').innerHTML=`fund-house AAUM <b>${esc(d.as_of)||'?'}</b> · `+
+      `<b>${d.amc_aum.length}</b> AMCs (real AMFI data) · `+
+      `holdings workbooks pending · built <b>${esc((d.generated_utc||'').replace('T',' ').replace('+00:00',' UTC'))}</b>`;
+    el('banner').className='banner';
+    el('banner').innerHTML='<b>Real AMFI &amp; NSE reference data loaded.</b> Fund Houses shows '+
+      'official AMFI quarterly AAUM for all '+d.amc_aum.length+' AMCs ('+esc(d.as_of)+'). '+
+      'Monthly AMC portfolio <code>.xlsx</code> workbooks are not uploaded yet, so per-stock '+
+      '10% cap positions are intentionally blank rather than demo data.';
   }
   const amcs=[...new Set((d.positions||[]).map(p=>p.amc))].sort();
   el('fAmc').innerHTML='<option value="">All fund houses</option>'+
     amcs.map(a=>`<option>${esc(a)}</option>`).join('');
   drawWatch(); drawHouses(); drawCats(); drawQuality();
+  if(!d.demo && !n && (d.amc_aum||[]).length){
+    document.querySelector('nav.tabs button[data-t="houses"]').click();
+  }
 }).catch(e=>{
   el('hdr').innerHTML=`<span style="color:var(--red)">${esc(e.message)}</span>`;
 });

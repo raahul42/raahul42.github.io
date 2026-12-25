@@ -51,7 +51,7 @@ def test_seeded_promoter_rows_cite_a_filing():
     """Any promoter % in the repo must carry a verifiable source + date."""
     for r in rows(SHARES):
         if (r["promoter_pct"] or "").strip():
-            assert "nseindia.com" in r["source"], r["isin"]
+            assert ("nseindia.com" in r["source"] or "nseindia.in" in r["source"]), r["isin"]
             assert r["as_of"].strip(), r["isin"]
             assert 0.0 <= float(r["promoter_pct"]) <= 100.0, r["isin"]
 

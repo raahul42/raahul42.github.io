@@ -1,7 +1,1 @@
-
-# tracker: vestigial build dir (page lives at mf-house-tracker/index.html) and caches
-mf-house-tracker/site/
-mf-house-tracker/data/cache/
-mf-house-tracker/data/downloads/
-_mf-house-tracker-staging/
 .write-probe

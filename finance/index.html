@@ -110,7 +110,7 @@
             }
         }
 
-        /* ---- things I've built ---- */
+        /* ---- 10% rule explainer ---- */
         .finance-works {
             max-width: 780px;
             margin: 0 auto;
@@ -137,34 +137,23 @@
         }
         .work-card {
             display: block;
-            text-decoration: none;
             color: inherit;
             background: var(--card-bg);
             border: 1px solid var(--card-border);
             border-radius: 4px;
-            padding: 30px 32px;
-            transition: border-color 0.25s ease, transform 0.25s ease;
-        }
-        .work-card:hover {
-            border-color: var(--card-border-hover);
-            transform: translateY(-2px);
+            padding: 32px 34px;
+            position: relative;
+            z-index: 1;
         }
         .work-card h3 {
             font-family: 'IM Fell English', Georgia, serif;
             font-style: italic;
-            font-size: 27px;
+            font-size: 26px;
             font-weight: 400;
-            margin-bottom: 14px;
+            margin: 26px 0 10px;
             color: var(--accent);
         }
-        .work-card h3 .arrow {
-            font-style: normal;
-            font-size: 20px;
-            opacity: 0.55;
-            transition: transform 0.25s ease, opacity 0.25s ease;
-            display: inline-block;
-        }
-        .work-card:hover h3 .arrow { transform: translateX(5px); opacity: 1; }
+        .work-card h3:first-child { margin-top: 0; }
         .work-card p {
             font-family: 'Crimson Text', Georgia, serif;
             font-size: 17.5px;
@@ -173,32 +162,35 @@
             margin-bottom: 13px;
         }
         .work-card p:last-of-type { margin-bottom: 0; }
+        .work-card a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .work-card strong {
+            color: var(--text);
+            font-weight: 600;
+        }
         .work-card .rule {
             font-family: 'Crimson Text', Georgia, serif;
             font-style: italic;
             font-size: 16.5px;
             line-height: 1.7;
             border-left: 2px solid var(--card-border-hover);
-            padding: 3px 0 3px 17px;
-            margin: 20px 0;
+            padding: 4px 0 4px 17px;
+            margin: 18px 0 22px;
             color: var(--text);
-            opacity: 0.85;
+            opacity: 0.88;
         }
-        .work-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 9px;
-            margin-top: 24px;
-        }
-        .work-meta span {
-            font-family: 'Special Elite', monospace;
-            font-size: 11px;
-            letter-spacing: 0.6px;
-            padding: 4px 11px;
-            border: 1px solid var(--card-border);
-            border-radius: 2px;
+        .work-card ul {
+            margin: 8px 0 16px;
+            padding-left: 20px;
             color: var(--text-muted);
+            font-family: 'Crimson Text', Georgia, serif;
+            font-size: 17.5px;
+            line-height: 1.75;
         }
+        .work-card li { margin-bottom: 8px; }
         .ink-drop-works {
             width: 26vw;
             height: 26vw;
@@ -212,10 +204,6 @@
             opacity: 0.3;
             z-index: -1;
             pointer-events: none;
-        }
-        .work-card {
-            position: relative;
-            z-index: 1;
         }
         @media (max-width: 700px) {
             .finance-works { padding: 10px 20px 80px; }
@@ -374,13 +362,7 @@
             <li><a href="/privacy" class="nav-item">Privacy</a></li>
             <li><a href="/finance" class="nav-item active">Finance</a></li>
             <li><a href="/ai" class="nav-item">AI</a></li>
-            <li class="nav-dropdown">
-                <a href="#" class="nav-item dropdown-trigger">Creating <i class="fa-solid fa-chevron-down fa-xs"></i></a>
-                <div class="dropdown-menu">
-                    <a href="/tree-tracker/"><i class="fa-solid fa-seedling"></i> Tree Journal</a>
-                    <a href="https://www.youtube.com/c/raahul42" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> YouTube Community</a>
-                </div>
-            </li>
+            <li><a href="https://www.youtube.com/c/raahul42" target="_blank" rel="noopener noreferrer" class="nav-item">YouTube</a></li>
         </ul>
     </div>
 </nav>
@@ -406,24 +388,29 @@
         <p class="alloc-footnote reveal">Informational snapshot only. Not investment advice.</p>
     </section>
 
-    <section class="finance-works">
+    <section class="finance-works" id="amc-10-pct-rule">
         <div class="ink-drop ink-drop-works"></div>
-        <span class="works-label reveal">Things I've built</span>
-        <h2 class="reveal">MF House Tracker.</h2>
+        <span class="works-label reveal">Notes</span>
+        <h2 class="reveal">Why fund-house ownership matters more than fund AUM.</h2>
 
-        <a href="/mf-house-tracker/" class="work-card reveal">
-            <h3>Which fund houses have run out of room <span class="arrow">&rarr;</span></h3>
-            <p>Every free tool shows you mutual fund holdings one scheme at a time. But the rule that actually constrains a fund house applies across all of its schemes at once &mdash; and nobody publishes that number.</p>
-            <p class="rule">A mutual fund, under all its schemes, shall not own more than 10% of any company's paid-up capital carrying voting rights.</p>
-            <p>Twelve schemes holding 1% each puts a fund house at 12%. No single scheme looks anywhere near a limit. The house is already over the wall.</p>
-            <p>So this one adds up every scheme in a fund house, divides by shares outstanding, and shows who has run out of headroom. It also tracks AUM by fund house and the largest funds in each category, because size is the thing that quietly turns an active fund into an expensive index fund.</p>
-            <div class="work-meta">
-                <span>400 companies</span>
-                <span>55 AMCs (AMFI Q2)</span>
-                <span>Open source</span>
-                <span>Python + a static page</span>
-            </div>
-        </a>
+        <div class="work-card reveal">
+            <h3>The rule people miss</h3>
+            <p>When people worry about a mutual fund getting "too big," they almost always check one number: the AUM of that single scheme. The regulatory wall that actually constrains buying does not sit at the scheme level. It sits across the entire fund house.</p>
+            <p class="rule">A mutual fund, under all its schemes, shall not own more than 10% of any company's paid-up capital carrying voting rights. &mdash; SEBI (Mutual Funds) Regulations, Seventh Schedule</p>
+            <p>Twelve schemes inside the same AMC each holding 1% of a company puts that fund house at <strong>12%</strong>. Look at any individual scheme's portfolio and nothing looks crowded. At the AMC level, the house is already over the wall.</p>
+
+            <h3>Why individual fund AUM misleads you</h3>
+            <ul>
+                <li><strong>A small fund at a giant AMC is still constrained.</strong> A new ₹2,000 Cr midcap fund launched by a massive house shares its 10% headroom with every flexi-cap, large &amp; midcap, focused, hybrid, and ELSS scheme at that same AMC.</li>
+                <li><strong>A big fund at a smaller AMC can have more room.</strong> If fewer sibling schemes own the same stock, the fund house may sit nowhere near 10% even when the flagship scheme looks large on its own.</li>
+                <li><strong>Fixed universes crowd fastest.</strong> SEBI defines midcap as companies ranked 101 to 250 by market cap (150 names), and midcap funds must keep at least 65% there. Inflows grow while that list does not.</li>
+                <li><strong>Free float decides whether a house can exit.</strong> With a 55% promoter stake, owning 10% of paid-up capital is roughly <strong>22% of tradeable shares</strong> &mdash; legally fine, practically very hard to sell without moving the price.</li>
+            </ul>
+
+            <h3>What to check instead</h3>
+            <p>Before picking a fund (especially midcap, smallcap, or focused schemes), check how much of its top holdings the <strong>entire AMC</strong> owns across all schemes &mdash; not just the scheme's own AUM. Also remember the denominator is <strong>voting</strong> paid-up capital (DVR and non-voting shares do not count).</p>
+            <p>Tools like <a href="https://rightadvise.com" target="_blank" rel="noopener noreferrer">RightAdvise</a> sum each stock's rupee exposure across an AMC's schemes. Divide that combined share count by the company's voting shares outstanding to see how much room the fund house actually has left.</p>
+        </div>
     </section>
 </main>
 

@@ -391,25 +391,11 @@
     <section class="finance-works" id="amc-10-pct-rule">
         <div class="ink-drop ink-drop-works"></div>
         <span class="works-label reveal">Notes</span>
-        <h2 class="reveal">Why fund-house ownership matters more than fund AUM.</h2>
+        <h2 class="reveal">Check the fund house.</h2>
 
         <div class="work-card reveal">
-            <h3>The rule people miss</h3>
-            <p>When people worry about a mutual fund getting "too big," they almost always check one number: the AUM of that single scheme. The regulatory wall that actually constrains buying does not sit at the scheme level. It sits across the entire fund house.</p>
-            <p class="rule">A mutual fund, under all its schemes, shall not own more than 10% of any company's paid-up capital carrying voting rights. &mdash; SEBI (Mutual Funds) Regulations, Seventh Schedule</p>
-            <p>Twelve schemes inside the same AMC each holding 1% of a company puts that fund house at <strong>12%</strong>. Look at any individual scheme's portfolio and nothing looks crowded. At the AMC level, the house is already over the wall.</p>
-
-            <h3>Why individual fund AUM misleads you</h3>
-            <ul>
-                <li><strong>A small fund at a giant AMC is still constrained.</strong> A new ₹2,000 Cr midcap fund launched by a massive house shares its 10% headroom with every flexi-cap, large &amp; midcap, focused, hybrid, and ELSS scheme at that same AMC.</li>
-                <li><strong>A big fund at a smaller AMC can have more room.</strong> If fewer sibling schemes own the same stock, the fund house may sit nowhere near 10% even when the flagship scheme looks large on its own.</li>
-                <li><strong>Fixed universes crowd fastest.</strong> SEBI defines midcap as companies ranked 101 to 250 by market cap (150 names), and midcap funds must keep at least 65% there. Inflows grow while that list does not.</li>
-                <li><strong>Free float decides whether a house can exit.</strong> With a 55% promoter stake, owning 10% of paid-up capital is roughly <strong>22% of tradeable shares</strong> &mdash; legally fine, practically very hard to sell without moving the price.</li>
-            </ul>
-
-            <h3>What to check instead</h3>
-            <p>Before picking a fund (especially midcap, smallcap, or focused schemes), check how much of its top holdings the <strong>entire AMC</strong> owns across all schemes &mdash; not just the scheme's own AUM. Also remember the denominator is <strong>voting</strong> paid-up capital (DVR and non-voting shares do not count).</p>
-            <p>Tools like <a href="https://rightadvise.com" target="_blank" rel="noopener noreferrer">RightAdvise</a> sum each stock's rupee exposure across an AMC's schemes. Divide that combined share count by the company's voting shares outstanding to see how much room the fund house actually has left.</p>
+            <p class="rule">All schemes of one mutual fund, together, can own at most 10% of a company's voting shares. &mdash; SEBI (Mutual Funds) Regulations, 2026</p>
+            <p>So even a small fund can hit the limit if its fund house already owns a lot of a stock. Before you invest, check what the whole fund house owns. <a href="https://rightadvise.com" target="_blank" rel="noopener noreferrer">RightAdvise</a> can help.</p>
         </div>
     </section>
 </main>
@@ -494,8 +480,14 @@
     // Current asset allocation (percentages only, no rupee amounts).
     // Fill in objects like:
     //   { label: 'Indian Equity', pct: 60, note: 'index funds + flexi cap' }
-    const ASSET_ALLOCATION_UPDATED = '';
-    const ASSET_ALLOCATION = [];
+    const ASSET_ALLOCATION_UPDATED = 'December 2026';
+    const ASSET_ALLOCATION = [
+        { label: 'Indian Equity', pct: 21.51 },
+        { label: 'Foreign Equity', pct: 2.2 },
+        { label: 'Fixed Income', pct: 59.2 },
+        { label: 'Gold/Silver', pct: 15.6 },
+        { label: 'Cash', pct: 1.6 },
+    ];
     const ALLOC_COLORS = ['#8b1a1a', '#c47a2c', '#5c4a1e', '#4f6d5a', '#4a5c72', '#7b5e57'];
 
     (function renderAllocation() {

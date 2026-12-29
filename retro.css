@@ -616,3 +616,45 @@ html[data-theme="dark"] .ink-drop {
         opacity: 0.4;
     }
 }
+/* ---- MOBILE NAV FIXES ---- */
+@media (max-width: 700px) {
+    /* light theme: keep the menu the same paper colour as the header */
+    html[data-theme="light"] .nav-links {
+        background: rgba(221, 184, 130, 0.97) !important;
+    }
+
+    /* stop the page from scrolling behind the open menu */
+    html:has(#navLinks[style*="right: 0px"]),
+    body:has(#navLinks[style*="right: 0px"]) {
+        overflow: hidden !important;
+    }
+
+    /* 44px tap targets */
+    .nav-links ul li {
+        padding: 0;
+    }
+
+    .nav-links .nav-item {
+        display: inline-block;
+        padding: 12px 0;
+    }
+
+    .nav-links .nav-item::after {
+        bottom: 8px;
+    }
+
+    .menu-icon {
+        position: relative;
+    }
+
+    .menu-icon::after,
+    .close-icon::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 44px;
+        height: 44px;
+        transform: translate(-50%, -50%);
+    }
+}

@@ -225,7 +225,7 @@
 
         <div class="text-box">
             <h1><span class="gradient-text">Raahul</span><span style="color: var(--accent);">.</span></h1>
-            <h2 class="typed-line">I'm <span id="typed-text"></span><span class="cursor">|</span></h2>
+            <h2 class="typed-line"><span id="typed-text"></span><span class="cursor">|</span></h2>
             <p>Chemical engineer turned data scientist. Currently at the intersection of<br>
                 machine learning, AI vibe coding, and figuring things out.</p>
             <div class="hero-btns">
@@ -256,17 +256,15 @@
         <div class="ink-drop ink-drop-1"></div>
 
         <div class="story-intro reveal">
-            <h2 class="section-title">My Story</h2>
+            <h2 class="section-title">Story so far</h2>
             <p class="story-text">
                 I started out studying Chemical Engineering at NIT Trichy - loved the labs,
-                less so the lab reports. After graduating I joined Capgemini as a
-                Senior Analyst, which taught me how tech actually works inside large organisations
-                (spoiler: a lot of Excel).
+                less so the lab reports. After graduating I was a
+                Senior Analyst for about a year which taught me a bit of corporate lingo.
             </p>
             <p class="story-text">
-                That curiosity about data eventually pulled me towards PGDBA from IIM Calcutta,
-                ISI Kolkata &amp; IIT Kharagpur; a programme that sits right at the edge of
-                statistics, computing and business. These days I work on: fraud models, LLM pipelines
+                Then I did a data analytics program (PGDBA) from IIM Calcutta
+                (and ISI Kolkata + IIT Kharagpur). These days I work on: fraud models, LLM pipelines
                 and the occasional YouTube video.
             </p>
         </div>
@@ -437,8 +435,8 @@
             navbar.classList.toggle('scrolled', window.scrollY > 60);
         });
 
-        const roles = ["a data scientist", "a developer", "a vibe coder", "an occasional reader", "the imposter ඞ"];
-        const rolesHTML = roles.map((r, i) => i === 4 ? 'the imposter <span style="color:#ff4757;font-size:0.85em;vertical-align:middle;line-height:1">ඞ</span>' : null);
+        const roles = ["data scientist", "developer", "vibe coder", "occasional reader", "the impostor ඞ"];
+        const rolesHTML = roles.map((r, i) => i === 4 ? 'the impostor <span style="color:#ff4757;font-size:0.85em;vertical-align:middle;line-height:1">ඞ</span>' : null);
         let roleIndex = 0, charIndex = 0, isDeleting = false;
         const typedEl = document.getElementById('typed-text');
 

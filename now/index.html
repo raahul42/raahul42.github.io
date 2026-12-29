@@ -147,6 +147,40 @@
             align-items: center;
         }
 
+        .fascinated-history {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .fascinated-history li {
+            display: grid;
+            grid-template-columns: 76px 1fr;
+            gap: 14px;
+            padding: 14px 0;
+            border-top: 1px solid rgba(128, 128, 128, 0.25);
+        }
+
+        .fascinated-history li:first-child {
+            border-top: 0;
+            padding-top: 0;
+        }
+
+        .history-date {
+            font-size: 12px;
+            color: var(--accent);
+            white-space: nowrap;
+            padding-top: 4px;
+        }
+
+        .history-text {
+            font-family: 'IM Fell English', Georgia, serif;
+            font-size: 18px;
+            font-style: italic;
+            color: var(--text);
+            line-height: 1.35;
+        }
+
         .reading-toggle-header {
             display: flex;
             align-items: center;
@@ -313,10 +347,36 @@
         </div>
 
         <div id="fascinated-last" style="display:none;" class="reading-view">
-            <blockquote class="fascinated-quote">
-                compounding is mathematically the exact opposite of exponential decaying??
-            </blockquote>
-            <div class="now-item-note">going through one of those finance-bro moments</div>
+            <!-- newest first: add each new entry at the top -->
+            <ul class="fascinated-history">
+            <li>
+                <span class="history-date">Dec 2026</span>
+                <div>
+                    <div class="history-text"><span class="q">the absolute beauty of Euler's equation (e<sup>i&pi;</sup> + 1 = 0) and intuition behind complex numbers (i) in general</span></div>
+                </div>
+            </li>
+            <li>
+                <span class="history-date">Dec 2026</span>
+                <div>
+                    <div class="history-text"><span class="q">the exponential rate at which how i work is changing with ai</span></div>
+                    <div class="now-item-note">(really scary too)</div>
+                </div>
+            </li>
+            <li>
+                <span class="history-date">Apr 2026</span>
+                <div>
+                    <div class="history-text"><span class="q">compounding is mathematically the exact opposite of exponential decaying??</span></div>
+                    <div class="now-item-note">going through one of those finance-bro moments</div>
+                </div>
+            </li>
+            <li>
+                <span class="history-date">Mar 2026</span>
+                <div>
+                    <div class="history-text"><span class="q">hairline fracture in ankle could take 6 weeks to heal??</span></div>
+                    <div class="now-item-note">going through my first r/neverbrokeabone moment</div>
+                </div>
+            </li>
+            </ul>
         </div>
 
     </div>
@@ -398,7 +458,7 @@
         fascinatedShowingLast = !fascinatedShowingLast;
         document.getElementById('fascinated-current').style.display = fascinatedShowingLast ? 'none' : 'block';
         document.getElementById('fascinated-last').style.display = fascinatedShowingLast ? 'block' : 'none';
-        document.getElementById('fascinated-label').textContent = fascinatedShowingLast ? 'Also by' : 'Fascinated by';
+        document.getElementById('fascinated-label').textContent = fascinatedShowingLast ? 'Also fascinated by' : 'Fascinated by';
         document.getElementById('fascinated-arrow').classList.toggle('flipped', fascinatedShowingLast);
     }
 

@@ -658,3 +658,23 @@ html[data-theme="dark"] .ink-drop {
         transform: translate(-50%, -50%);
     }
 }
+
+/* ---- TABLET NAV: keep all links on one line ---- */
+@media (min-width: 701px) and (max-width: 820px) {
+    .nav-links ul li {
+        padding: 8px 9px;
+    }
+}
+
+/* ---- EASTER EGG: one full-size picture, readable in both themes ---- */
+html[data-theme] .header.vadi-active {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+html[data-theme="dark"] .header.vadi-active {
+    background-image:
+        linear-gradient(rgba(28, 20, 9, 0.72), rgba(28, 20, 9, 0.88)),
+        url('images/vadivelu.png');
+}

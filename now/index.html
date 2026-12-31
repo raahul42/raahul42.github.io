@@ -4,6 +4,7 @@
     <title>Now — Raahul Nallasamy</title>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no"/>
+    <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');</script>
     <meta name="description" content="What Raahul is focused on right now."/>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -301,7 +302,7 @@
     </header>
 
     <div class="now-section">
-        <div class="reading-toggle-header" onclick="toggleReading()">
+        <div class="reading-toggle-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleReading()">
             <span class="now-label" style="margin-bottom:0;">
                 <span id="reading-label">Reading</span>
             </span>
@@ -335,7 +336,7 @@
     -->
 
     <div class="now-section">
-        <div class="reading-toggle-header" onclick="toggleFascinated()">
+        <div class="reading-toggle-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleFascinated()">
             <span class="now-label" style="margin-bottom:0;">
                 <span id="fascinated-label">Fascinated by</span>
             </span>
@@ -454,6 +455,17 @@
     }
 
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // let the keyboard work the two toggles too
+    document.querySelectorAll('.reading-toggle-header').forEach(header => {
+        header.addEventListener('click', () => header.setAttribute('aria-expanded', header.getAttribute('aria-expanded') !== 'true'));
+        header.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                header.click();
+            }
+        });
+    });
 
     let fascinatedShowingLast = false;
     function toggleFascinated() {

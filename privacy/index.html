@@ -4,6 +4,7 @@
     <title>Privacy Stack — Raahul Nallasamy</title>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no"/>
+    <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');</script>
     <meta name="description" content="Tools Raahul uses to keep his digital life private and secure."/>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,7 +65,9 @@
             height: 180px;
             z-index: 1;
         }
-        .tool-card-wrap:has(.tool-card:hover) {
+        .tool-card-wrap:has(.tool-card:hover),
+        .tool-card-wrap:has(.tool-card:focus-visible),
+        .tool-card-wrap:has(.tool-card.expanded) {
             z-index: 20;
         }
         .tool-card {
@@ -82,7 +85,9 @@
             transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
             box-shadow: 2px 2px 0 var(--card-bg);
         }
-        .tool-card:hover {
+        .tool-card:hover,
+        .tool-card:focus-visible,
+        .tool-card.expanded {
             background: var(--bg);
             transform: translate(-3px, -3px);
             border-color: var(--text);
@@ -96,7 +101,9 @@
             color: var(--text) !important;
             transition: color 0.3s ease;
         }
-        .tool-card:hover .tool-icon {
+        .tool-card:hover .tool-icon,
+        .tool-card:focus-visible .tool-icon,
+        .tool-card.expanded .tool-icon {
             color: var(--accent) !important;
         }
         .tool-category {
@@ -113,7 +120,6 @@
             font-weight: 700;
             letter-spacing: -0.3px;
             margin: 0;
-            white-space: nowrap;
             transition: color 0.25s ease;
         }
         .tool-card:hover .tool-name {
@@ -130,8 +136,10 @@
             margin-top: 0;
             transition: max-height 0.4s ease, opacity 0.3s ease 0.05s, margin-top 0.3s ease;
         }
-        .tool-card:hover .tool-desc {
-            max-height: 160px;
+        .tool-card:hover .tool-desc,
+        .tool-card:focus-visible .tool-desc,
+        .tool-card.expanded .tool-desc {
+            max-height: 300px;
             opacity: 1;
             margin-top: 12px;
         }
@@ -148,7 +156,9 @@
             margin-top: 0;
             transition: max-height 0.4s ease, opacity 0.3s ease 0.08s, margin-top 0.3s ease;
         }
-        .tool-card:hover .tool-link {
+        .tool-card:hover .tool-link,
+        .tool-card:focus-visible .tool-link,
+        .tool-card.expanded .tool-link {
             max-height: 36px;
             opacity: 1;
             margin-top: 10px;
@@ -163,17 +173,7 @@
         @media (max-width: 700px) {
             .tools-grid { grid-template-columns: 1fr; width: 92%; }
             .tool-card-wrap { height: auto; min-height: 160px; }
-            .tool-card-wrap:has(.tool-card.expanded) { z-index: 20; }
             .tool-card { position: relative; top: auto; left: auto; right: auto; min-height: auto; }
-            .tool-card.expanded {
-                background: var(--bg);
-                border-color: var(--text);
-                box-shadow: 4px 4px 0 var(--text);
-                transform: translate(-2px, -2px);
-            }
-            .tool-card.expanded .tool-icon { color: var(--accent) !important; }
-            .tool-card.expanded .tool-desc { max-height: 300px; opacity: 1; margin-top: 12px; }
-            .tool-card.expanded .tool-link { max-height: 36px; opacity: 1; margin-top: 10px; }
             .privacy-hero h1 { min-height: 2.5em; }
         }
         .ink-drop-privacy {
@@ -261,7 +261,7 @@
             <span class="tool-category">Two-Factor Auth</span>
             <h3 class="tool-name">Proton Auth</h3>
             <p class="tool-desc">Open-source TOTP app with end-to-end encrypted backups. Also use Google Authenticator if convenient</p>
-            <span class="tool-link">proton.me/pass/authenticator <i class="fa-solid fa-arrow-right fa-xs"></i></span>
+            <span class="tool-link">proton.me/authenticator <i class="fa-solid fa-arrow-right fa-xs"></i></span>
         </a>
         </div>
 
@@ -401,22 +401,21 @@
     pTyped.style.transition = 'opacity 0.6s ease';
     setInterval(cyclePhrase, 3000);
 
-    if (window.innerWidth <= 700) {
-        document.querySelectorAll('.tool-card').forEach(card => {
-            card.addEventListener('click', function(e) {
-                if (!this.classList.contains('expanded')) {
-                    e.preventDefault();
-                    document.querySelectorAll('.tool-card').forEach(c => c.classList.remove('expanded'));
-                    this.classList.add('expanded');
-                }
-            });
-        });
-        document.addEventListener('click', function(e) {
-            if (!e.target.closest('.tool-card')) {
-                document.querySelectorAll('.tool-card').forEach(c => c.classList.remove('expanded'));
+    // phones and touch screens have no hover: first tap opens the card, second tap opens the link
+    const tapToExpand = window.matchMedia('(max-width: 700px), (hover: none)');
+    const collapseCards = () => document.querySelectorAll('.tool-card').forEach(c => c.classList.remove('expanded'));
+    document.querySelectorAll('.tool-card').forEach(card => {
+        card.addEventListener('click', function(e) {
+            if (tapToExpand.matches && !this.classList.contains('expanded')) {
+                e.preventDefault();
+                collapseCards();
+                this.classList.add('expanded');
             }
         });
-    }
+    });
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.tool-card')) collapseCards();
+    });
 
     document.getElementById('year').textContent = new Date().getFullYear();
 </script>

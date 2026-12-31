@@ -43,6 +43,22 @@
             margin-bottom: 12px;
             font-family: 'Crimson Text', serif;
         }
+        .ai-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Crimson Text', serif;
+            font-size: 15px;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+        .ai-meta-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
         .ink-drop-ai {
             width: 32vw;
             height: 32vw;
@@ -145,6 +161,10 @@
         <div class="ink-drop ink-drop-ai"></div>
         <h1>AI.</h1>
         <p>Notes on the interesting (and very scary) ways AI is changing how we work, think and function.</p>
+        <div class="ai-meta">
+            <span class="ai-meta-dot"></span>
+            <span>last updated December 2026</span>
+        </div>
     </section>
     <div class="ai-body">
         <section>

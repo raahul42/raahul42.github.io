@@ -4,7 +4,8 @@
     <title>AI — Raahul Nallasamy</title>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no"/>
-    <meta name="description" content="Raahul's notes on interesting and scary things happening around AI."/>
+    <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');</script>
+    <meta name="description" content="Raahul’s notes on how AI is changing the way we work, think and function."/>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,13 +17,13 @@
     <script data-goatcounter="https://raahul42.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
     <style>
         .ai-hero {
-            min-height: 70vh;
+            min-height: 52vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 130px 24px 90px;
+            padding: 130px 24px 50px;
             position: relative;
         }
         .ai-hero h1 {
@@ -42,14 +43,6 @@
             margin-bottom: 12px;
             font-family: 'Crimson Text', serif;
         }
-        .ai-hero .wip-note {
-            font-size: 13px;
-            color: var(--text-muted);
-            opacity: 0.6;
-            letter-spacing: 0.5px;
-            margin-top: 20px;
-            font-family: 'Special Elite', monospace;
-        }
         .ink-drop-ai {
             width: 32vw;
             height: 32vw;
@@ -61,45 +54,61 @@
             right: -10%;
             transform: rotate(-22deg);
         }
-        .ai-illustration {
-            max-width: 100%;
-            width: 460px;
-            height: auto;
-            margin-top: 40px;
-            opacity: 0.78;
-            transition: opacity 0.3s ease;
+
+        /* ---- sections ---- */
+        .ai-body {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px 24px 90px;
+            position: relative;
+            z-index: 1;
+            font-family: 'Crimson Text', Georgia, serif;
         }
-        .ai-illustration:hover {
-            opacity: 1;
+        .ai-body section { padding: 0; margin-bottom: 72px; }
+        .ai-label {
+            font-family: 'Special Elite', monospace;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 10px;
         }
-        [data-theme='dark'] .ai-illustration {
-            filter: grayscale(100%) contrast(1.35) invert(1) brightness(0.9);
-            mix-blend-mode: screen;
-            -webkit-mix-blend-mode: screen;
-            opacity: 0.8;
-            transform: translateZ(0);
-            -webkit-mask-image: radial-gradient(ellipse at center, black 55%, transparent 94%);
-            mask-image: radial-gradient(ellipse at center, black 55%, transparent 94%);
+        .ai-body h2 {
+            font-family: 'IM Fell English', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(30px, 5vw, 42px);
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            margin-bottom: 14px;
         }
-        [data-theme='light'] .ai-illustration {
-            filter: grayscale(100%) brightness(1.08) contrast(1.05);
-            mix-blend-mode: multiply;
-            -webkit-mix-blend-mode: multiply;
-            opacity: 0.82;
-            transform: translateZ(0);
-            -webkit-mask-image: radial-gradient(ellipse at center, black 64%, transparent 100%);
-            mask-image: radial-gradient(ellipse at center, black 64%, transparent 100%);
+        .ai-body h3 {
+            font-family: 'IM Fell English', Georgia, serif;
+            font-size: 25px;
+            font-weight: 400;
+            line-height: 1.3;
+            color: var(--text);
+            margin-bottom: 8px;
         }
+        .ai-body p {
+            font-size: 18px;
+            line-height: 1.65;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .ai-row {
+            padding: 24px 0;
+            border-top: 1px solid var(--card-border);
+        }
+        .ai-row p:last-child { margin-bottom: 0; }
         @media (max-width: 700px) {
             .ink-drop-ai {
                 top: 10%;
                 right: -20%;
                 opacity: 0.3;
             }
-            .ai-illustration {
-                width: 100%;
-                margin-top: 30px;
-            }
+            .ai-body section { margin-bottom: 56px; }
         }
     </style>
 </head>
@@ -135,11 +144,30 @@
     <section class="ai-hero">
         <div class="ink-drop ink-drop-ai"></div>
         <h1>AI.</h1>
-        <p>Notes on the interesting (and mildly scary) ways AI is changing how we build, think, and work.</p>
-        <p>This page is for that. Still building it.</p>
-        <span class="wip-note">— work in progress —</span>
-        <img src="../images/ai_construction.jpg" alt="AI building under construction illustration" class="ai-illustration">
+        <p>Notes on the interesting (and very scary) ways AI is changing how we work, think and function.</p>
     </section>
+    <div class="ai-body">
+        <section>
+            <span class="ai-label">Economy</span>
+            <h2>Who gets hired</h2>
+            <div class="ai-row">
+                <p>Organisations would still need an earning human to sell stuff to (unless an economy of AI paying for its power and storage emerges). Like telephone operators in 20th century, the current economy around “operating” code / software would become obsolete. The economy towards optimising AI and building with AI will be the next wave.</p>
+                <p>One should learn to optimise memory and chips. Either through mathematics or engineering. Either with the help of AI or without.</p>
+            </div>
+        </section>
+        <section>
+            <span class="ai-label">Community</span>
+            <h2>How we live together</h2>
+            <div class="ai-row">
+                <h3>More of us confide in machines</h3>
+                <p>We build inhibitions around humans and feel more at ease with AI. We will let our AI do the bidding of confronting and loving and caring for us.</p>
+            </div>
+            <div class="ai-row">
+                <h3>We all start to sound the same</h3>
+                <p>Dead internet becomes truly dead. And all original content stops growing. Everything is a recycled matrix multiplication of previous data and we converge at an eigen vector before we tear through everything and go back to the grammatically wrong, spelling mistakes ridden humane content.</p>
+            </div>
+        </section>
+    </div>
 </main>
 
 <footer class="footer">

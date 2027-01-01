@@ -1,10 +1,10 @@
 /* ===================================================
-   RETRO INK & PAPER THEME — raahul42.github.io
+   RETRO INK & PAPER THEME - raahul42.github.io
    Paper + inked-text aesthetic, inspired by editorial
    print design. Overrides style.css completely.
    =================================================== */
 
-/* ---- FONTS — one place to change them for all pages ----
+/* ---- FONTS - one place to change them for all pages ----
    head  = page titles, headings, list items and their numbers
    body  = paragraphs and small notes
    label = short typewriter labels, years, buttons
@@ -41,7 +41,7 @@
     --size-label: 13px;
 }
 
-/* ---- VARIABLES — light mode: paper palette ---- */
+/* ---- VARIABLES - light mode: paper palette ---- */
 :root,
 html[data-theme="light"] {
     --bg: #ddb882;
@@ -56,7 +56,7 @@ html[data-theme="light"] {
     --gradient: linear-gradient(135deg, #8b1a1a, #5c4a1e);
 }
 
-/* ---- VARIABLES — dark mode: ink & sepia palette ---- */
+/* ---- VARIABLES - dark mode: ink & sepia palette ---- */
 html[data-theme="dark"] {
     --bg: #1c1409;
     --bg-surface: #251b0e;
@@ -574,7 +574,7 @@ html[data-theme="light"] .nav-logo::after {
     border-top-color: var(--accent);
 }
 
-/* ---- INK SPLASH — decorative PNG blob, top-right of hero ---- */
+/* ---- INK SPLASH - decorative PNG blob, top-right of hero ---- */
 .ink-splash {
     position: absolute;
     width: 45vw;
@@ -615,7 +615,7 @@ html[data-theme="dark"] .ink-splash {
     }
 }
 
-/* ---- SMALL INK DROPS — two accent blobs inside the about section ---- */
+/* ---- SMALL INK DROPS - two accent blobs inside the about section ---- */
 section#about {
     position: relative;
 }

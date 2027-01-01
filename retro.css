@@ -568,6 +568,77 @@ html[data-theme="dark"] .ink-splash {
     }
 }
 
+/* ---- TAMIL LETTERS - big faint pen-written letters behind the page ----
+   Pictures: images/tamil, two hands each of a, zha and akh, always level.
+   Strength for the whole site: --letter-ink. */
+:root { --letter-ink: 0.31; }
+html[data-theme="dark"] { --letter-ink: 0.21; }
+
+/* lets the letters sit above the paper and below all text */
+html[data-theme] body {
+    isolation: isolate;
+    background: var(--bg);
+}
+
+/* not meant to show on the light paper: it has a pale square edge */
+html[data-theme="light"] .ink-drop-works {
+    display: none;
+}
+
+/* a layer as wide as the window, as tall as the section it sits in */
+.letters {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    margin-left: -50vw;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.header .letters {
+    z-index: 0;
+}
+
+.letters i {
+    position: absolute;
+    background: var(--text);
+    opacity: var(--letter-ink);
+    -webkit-mask: var(--letter) center / contain no-repeat;
+    mask: var(--letter) center / contain no-repeat;
+}
+
+.l-a1 { --letter: url('images/tamil/a1.webp'); aspect-ratio: 960 / 590; }
+.l-a2 { --letter: url('images/tamil/a2.webp'); aspect-ratio: 960 / 804; }
+.l-zha1 { --letter: url('images/tamil/zha1.webp'); aspect-ratio: 838 / 960; }
+.l-zha2 { --letter: url('images/tamil/zha2.webp'); aspect-ratio: 960 / 914; }
+.l-akh1 { --letter: url('images/tamil/akh1.webp'); aspect-ratio: 960 / 735; }
+.l-akh2 { --letter: url('images/tamil/akh2.webp'); aspect-ratio: 960 / 841; }
+
+.header .l-a1          { width: clamp(300px, 37vw, 640px); left: 1vw; top: 40%; }
+.about .l-zha1         { width: clamp(190px, 23vw, 400px); right: 1vw; top: 80px; }
+.now-wrap .l-akh1      { width: clamp(260px, 31vw, 520px); left: 1vw; top: 250px; }
+.finance-hero .l-zha2  { width: clamp(220px, 26vw, 440px); left: 2vw; top: 130px; }
+.ai-hero .l-a2         { width: clamp(230px, 28vw, 480px); left: 1vw; top: 120px; }
+.privacy-hero .l-akh2  { width: clamp(200px, 22vw, 420px); right: 0; top: 100px; }
+
+/* where a letter sits behind text, it is fainter */
+@media (max-width: 1000px) {
+    :root { --letter-ink: 0.23; }
+    html[data-theme="dark"] { --letter-ink: 0.17; }
+}
+
+/* phones have no side margins: smaller letters, near the headings */
+@media (max-width: 700px) {
+    .header .l-a1         { width: 250px; left: 4px; top: auto; bottom: 6px; }
+    .about .l-zha1        { width: 170px; right: 0; top: 10px; }
+    .now-wrap .l-akh1     { width: 220px; left: auto; right: -14px; top: 84px; }
+    .finance-hero .l-zha2 { width: 220px; left: 6px; top: 78px; }
+    .ai-hero .l-a2        { width: 220px; left: 6px; top: 78px; }
+    .privacy-hero .l-akh2 { width: 200px; right: 4px; top: 76px; }
+}
+
 /* ---- SMALL INK DROPS - two accent blobs inside the about section ---- */
 section#about {
     position: relative;

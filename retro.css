@@ -40,8 +40,8 @@
     --size-item: 26px;
     --size-list: 22px;
     --size-body: 19.5px;
-    --size-small: 16.5px;
-    --size-label: 13px;
+    --size-small: 18px;
+    --size-label: 15px;
 }
 
 /* ---- VARIABLES - light mode: paper palette ---- */
@@ -149,6 +149,7 @@ html[data-theme="dark"] #navbar.scrolled {
     border: 1px solid var(--card-border);
     border-radius: 3px;
     font-style: normal;
+    font-size: 15px;
 }
 
 .nav-item {
@@ -398,11 +399,12 @@ html[data-theme="light"] .header.vadi-active {
 }
 
 .node-content p {
-    font-size: 15px;
+    font-size: 17px;
 }
 
 .node-sub {
-    font-size: 13px;
+    font-size: 15px;
+    opacity: 0.9;
 }
 
 .node-content p,
@@ -470,6 +472,7 @@ html[data-theme="dark"] .video-item iframe {
     border: 1px solid var(--card-border);
     border-radius: 3px;
     color: var(--text-muted);
+    font-size: 15px;
 }
 
 html[data-theme="light"] .icon-btn::after,

@@ -569,7 +569,7 @@ html[data-theme="dark"] .ink-splash {
 }
 
 /* ---- TAMIL LETTERS - big faint pen-written letters behind the page ----
-   Pictures: images/tamil, always level. Home raa, About e, Now au, Finance akh, AI a, Privacy pa.
+   Pictures: images/tamil, always level. Home zha, About e, Now au, Finance akh, AI a, Privacy pa.
    Strength for the whole site: --letter-ink. */
 :root { --letter-ink: 0.31; }
 html[data-theme="dark"] { --letter-ink: 0.21; }
@@ -609,14 +609,14 @@ html[data-theme="light"] .ink-drop-works {
     mask: var(--letter) center / contain no-repeat;
 }
 
-.l-raa { --letter: url('images/tamil/raa.webp'); aspect-ratio: 960 / 595; }
+.l-zha1 { --letter: url('images/tamil/zha1.webp'); aspect-ratio: 838 / 960; }
 .l-e   { --letter: url('images/tamil/e.webp'); aspect-ratio: 960 / 957; }
 .l-au  { --letter: url('images/tamil/au.webp'); aspect-ratio: 960 / 449; }
 .l-akh1 { --letter: url('images/tamil/akh1.webp'); aspect-ratio: 960 / 735; }
 .l-a2  { --letter: url('images/tamil/a2.webp'); aspect-ratio: 960 / 804; }
 .l-pa  { --letter: url('images/tamil/pa.webp'); aspect-ratio: 960 / 617; }
 
-.header .l-raa         { width: clamp(300px, 34vw, 600px); left: 2vw; top: 41%; }
+.header .l-zha1        { width: clamp(190px, 25vw, 430px); left: 3vw; top: 33%; }
 .about .l-e            { width: clamp(190px, 22vw, 390px); right: 1vw; top: 80px; }
 .now-wrap .l-au        { width: clamp(270px, 29vw, 560px); left: 1vw; top: 250px; }
 .finance-hero .l-akh1  { width: clamp(230px, 28vw, 480px); left: 1vw; top: 130px; }
@@ -631,7 +631,7 @@ html[data-theme="light"] .ink-drop-works {
 
 /* phones have no side margins: smaller letters, near the headings */
 @media (max-width: 700px) {
-    .header .l-raa        { width: 230px; left: 10px; top: 74px; }
+    .header .l-zha1       { width: 132px; left: 14px; top: 72px; }
     .about .l-e           { width: 160px; right: 0; top: 10px; }
     .now-wrap .l-au       { width: 205px; left: auto; right: 24px; top: 92px; }
     .finance-hero .l-akh1 { width: 210px; left: 6px; top: 78px; }

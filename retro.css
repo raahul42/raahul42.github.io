@@ -631,7 +631,7 @@ html[data-theme="light"] .ink-drop-works {
 
 /* phones have no side margins: smaller letters, near the headings */
 @media (max-width: 700px) {
-    .header .l-raa        { width: 250px; left: 14px; top: auto; bottom: 4px; }
+    .header .l-raa        { width: 230px; left: 10px; top: 74px; }
     .about .l-e           { width: 160px; right: 0; top: 10px; }
     .now-wrap .l-au       { width: 205px; left: auto; right: 24px; top: 92px; }
     .finance-hero .l-akh1 { width: 210px; left: 6px; top: 78px; }

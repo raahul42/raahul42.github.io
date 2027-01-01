@@ -9,7 +9,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../retro.css">
@@ -27,29 +27,29 @@
             position: relative;
         }
         .finance-hero h1 {
-            font-family: 'IM Fell English', Georgia, serif;
+            font-family: var(--font-head);
             font-style: italic;
-            font-size: clamp(48px, 8vw, 84px);
-            font-weight: 400;
+            font-size: var(--size-page);
+            font-weight: var(--weight-head);
             letter-spacing: -1px;
             line-height: 1.1;
             margin-bottom: 24px;
         }
         .finance-hero p {
-            font-size: 18px;
+            font-size: var(--size-body);
             color: var(--text-muted);
             max-width: 540px;
             line-height: 1.8;
             margin-bottom: 12px;
-            font-family: 'Crimson Text', serif;
+            font-family: var(--font-body);
         }
         .finance-hero .wip-note {
-            font-size: 13px;
+            font-size: var(--size-label);
             color: var(--text-muted);
             opacity: 0.6;
             letter-spacing: 0.5px;
             margin-top: 20px;
-            font-family: 'Special Elite', monospace;
+            font-family: var(--font-label);
         }
         .ink-drop-finance {
             width: 32vw;
@@ -118,8 +118,8 @@
             position: relative;
         }
         .works-label {
-            font-family: 'Special Elite', monospace;
-            font-size: 12px;
+            font-family: var(--font-label);
+            font-size: var(--size-label);
             letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--text-muted);
@@ -128,10 +128,10 @@
             margin-bottom: 10px;
         }
         .finance-works > h2 {
-            font-family: 'IM Fell English', Georgia, serif;
+            font-family: var(--font-head);
             font-style: italic;
-            font-size: clamp(30px, 5vw, 42px);
-            font-weight: 400;
+            font-size: var(--size-section);
+            font-weight: var(--weight-head);
             letter-spacing: -0.5px;
             margin-bottom: 28px;
         }
@@ -146,17 +146,17 @@
             z-index: 1;
         }
         .work-card h3 {
-            font-family: 'IM Fell English', Georgia, serif;
+            font-family: var(--font-head);
             font-style: italic;
-            font-size: 26px;
-            font-weight: 400;
+            font-size: var(--size-item);
+            font-weight: var(--weight-head);
             margin: 26px 0 10px;
             color: var(--accent);
         }
         .work-card h3:first-child { margin-top: 0; }
         .work-card p {
-            font-family: 'Crimson Text', Georgia, serif;
-            font-size: 17.5px;
+            font-family: var(--font-body);
+            font-size: var(--size-body);
             line-height: 1.75;
             color: var(--text-muted);
             margin-bottom: 13px;
@@ -172,9 +172,9 @@
             font-weight: 600;
         }
         .work-card .rule {
-            font-family: 'Crimson Text', Georgia, serif;
+            font-family: var(--font-body);
             font-style: italic;
-            font-size: 16.5px;
+            font-size: var(--size-body);
             line-height: 1.7;
             border-left: 2px solid var(--card-border-hover);
             padding: 4px 0 4px 17px;
@@ -186,8 +186,8 @@
             margin: 8px 0 16px;
             padding-left: 20px;
             color: var(--text-muted);
-            font-family: 'Crimson Text', Georgia, serif;
-            font-size: 17.5px;
+            font-family: var(--font-body);
+            font-size: var(--size-body);
             line-height: 1.75;
         }
         .work-card li { margin-bottom: 8px; }
@@ -208,7 +208,6 @@
         @media (max-width: 700px) {
             .finance-works { padding: 10px 20px 80px; }
             .work-card { padding: 24px 22px; }
-            .work-card h3 { font-size: 23px; }
             .ink-drop-works { display: none; }
         }
 
@@ -220,16 +219,16 @@
             position: relative;
         }
         .finance-allocation > h2 {
-            font-family: 'IM Fell English', Georgia, serif;
+            font-family: var(--font-head);
             font-style: italic;
-            font-size: clamp(30px, 5vw, 42px);
-            font-weight: 400;
+            font-size: var(--size-section);
+            font-weight: var(--weight-head);
             letter-spacing: -0.5px;
             margin-bottom: 10px;
         }
         .alloc-meta {
-            font-family: 'Crimson Text', serif;
-            font-size: 15.5px;
+            font-family: var(--font-body);
+            font-size: var(--size-small);
             font-weight: 600;
             color: var(--accent);
             margin-bottom: 24px;
@@ -289,45 +288,44 @@
             align-self: center;
         }
         .alloc-name {
-            font-family: 'IM Fell English', Georgia, serif;
-            font-size: 20px;
+            font-family: var(--font-head);
+            font-size: var(--size-list);
             color: var(--text);
             line-height: 1.3;
         }
         .alloc-note {
             display: block;
-            font-family: 'Crimson Text', serif;
-            font-size: 15.5px;
+            font-family: var(--font-body);
+            font-size: var(--size-small);
             color: var(--text-muted);
             margin-top: 2px;
         }
         .alloc-pct {
-            font-family: 'Special Elite', monospace;
-            font-size: 16px;
+            font-family: var(--font-head);
+            font-size: var(--size-list);
             color: var(--text);
-            letter-spacing: 0.4px;
         }
         .alloc-empty {
             text-align: center;
             padding: 18px 8px;
         }
         .alloc-empty p {
-            font-family: 'Crimson Text', serif;
-            font-size: 18px;
+            font-family: var(--font-body);
+            font-size: var(--size-body);
             color: var(--text-muted);
             margin-bottom: 8px;
         }
         .alloc-empty .alloc-hint {
-            font-family: 'Special Elite', monospace;
-            font-size: 12px;
+            font-family: var(--font-label);
+            font-size: var(--size-label);
             color: var(--text-muted);
             opacity: 0.65;
             letter-spacing: 0.4px;
             margin-bottom: 0;
         }
         .alloc-footnote {
-            font-family: 'Crimson Text', serif;
-            font-size: 14px;
+            font-family: var(--font-body);
+            font-size: var(--size-small);
             color: var(--text-muted);
             opacity: 0.65;
             margin-top: 14px;
@@ -335,7 +333,6 @@
         @media (max-width: 700px) {
             .finance-allocation { padding: 10px 20px 56px; }
             .alloc-card { padding: 22px 20px; }
-            .alloc-name { font-size: 18px; }
         }
     </style>
 </head>

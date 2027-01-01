@@ -77,7 +77,7 @@ html {
     scroll-behavior: smooth;
     background: var(--bg);
     color: var(--text);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body);
     overflow-x: hidden;
 }
 
@@ -530,7 +530,7 @@ section[id] {
     transition: all 0.3s ease;
     cursor: pointer;
     border: none;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body);
 }
 
 .btn-primary {

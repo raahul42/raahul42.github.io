@@ -4,6 +4,43 @@
    print design. Overrides style.css completely.
    =================================================== */
 
+/* ---- FONTS — one place to change them for all pages ----
+   head  = page titles, headings, list items and their numbers
+   body  = paragraphs and small notes
+   label = short typewriter labels, years, buttons
+   IM Fell English has only small old-style digits. "Inked Figures" gives it
+   digits as tall as its capitals (used for 0-9 and % only). */
+@font-face {
+    font-family: 'Inked Figures';
+    src: url('fonts/inked-figures.woff2') format('woff2');
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0025, U+0030-0039;
+}
+
+@font-face {
+    font-family: 'Inked Figures';
+    src: url('fonts/inked-figures-italic.woff2') format('woff2');
+    font-style: italic;
+    font-display: swap;
+    unicode-range: U+0025, U+0030-0039;
+}
+
+:root {
+    --font-head: 'Inked Figures', 'IM Fell English', Georgia, serif;
+    --font-body: 'Crimson Text', Georgia, serif;
+    --font-label: 'Special Elite', 'Courier New', monospace;
+    --weight-head: 400;
+
+    --size-page: clamp(52px, 8.6vw, 90px);
+    --size-section: clamp(32px, 5.3vw, 45px);
+    --size-item: 26px;
+    --size-list: 22px;
+    --size-body: 19.5px;
+    --size-small: 16.5px;
+    --size-label: 13px;
+}
+
 /* ---- VARIABLES — light mode: paper palette ---- */
 :root,
 html[data-theme="light"] {
@@ -47,7 +84,7 @@ body::after {
 
 /* ---- BASE ---- */
 html {
-    font-family: 'Crimson Text', Georgia, serif;
+    font-family: var(--font-body);
     background: var(--bg);
 }
 
@@ -91,9 +128,9 @@ html[data-theme="dark"] #navbar.scrolled {
 
 
 .nav-logo {
-    font-family: 'IM Fell English', Georgia, serif;
-    font-size: 15px;
-    font-weight: 400;
+    font-family: var(--font-head);
+    font-size: var(--size-body);
+    font-weight: var(--weight-head);
     font-style: normal;
     letter-spacing: 0.2px;
 }
@@ -107,8 +144,8 @@ html[data-theme="dark"] #navbar.scrolled {
 }
 
 .nav-item {
-    font-family: 'Crimson Text', Georgia, serif;
-    font-size: 15.5px;
+    font-family: var(--font-body);
+    font-size: var(--size-small);
     font-weight: 600;
     letter-spacing: 0.2px;
 }
@@ -157,8 +194,8 @@ html[data-theme="dark"] .dropdown-menu {
 }
 
 .dropdown-menu a {
-    font-family: 'Crimson Text', serif;
-    font-size: 14.5px;
+    font-family: var(--font-body);
+    font-size: var(--size-small);
     border-radius: 2px;
 }
 
@@ -214,8 +251,9 @@ html[data-theme="light"] .header.vadi-active {
 }
 
 .text-box h1 {
-    font-family: 'IM Fell English', Georgia, serif;
-    font-weight: 400;
+    font-family: var(--font-head);
+    font-size: clamp(44px, 7.6vw, 78px);
+    font-weight: var(--weight-head);
     font-style: italic;
     letter-spacing: -1px;
     color: var(--text);
@@ -231,7 +269,7 @@ html[data-theme="light"] .header.vadi-active {
 }
 
 .typed-line {
-    font-family: 'Special Elite', 'Courier New', monospace;
+    font-family: var(--font-label);
     font-size: clamp(16px, 2.6vw, 25px);
     color: var(--text-muted);
     letter-spacing: 0.5px;
@@ -243,16 +281,16 @@ html[data-theme="light"] .header.vadi-active {
 }
 
 .text-box p {
-    font-family: 'Crimson Text', Georgia, serif;
-    font-size: 18px;
+    font-family: var(--font-body);
+    font-size: var(--size-body);
     line-height: 1.8;
     color: var(--text-muted);
 }
 
 /* ---- BUTTONS ---- */
 .btn {
-    font-family: 'Special Elite', 'Courier New', monospace;
-    font-size: 12px;
+    font-family: var(--font-label);
+    font-size: var(--size-label);
     letter-spacing: 0.8px;
     text-transform: uppercase;
     border-radius: 2px;
@@ -321,8 +359,9 @@ html[data-theme="light"] .header.vadi-active {
 
 /* ---- ABOUT SECTION ---- */
 .section-title {
-    font-family: 'IM Fell English', Georgia, serif;
-    font-weight: 400;
+    font-family: var(--font-head);
+    font-size: var(--size-section);
+    font-weight: var(--weight-head);
     font-style: italic;
     letter-spacing: -0.5px;
     color: var(--text);
@@ -340,8 +379,8 @@ html[data-theme="light"] .header.vadi-active {
 }
 
 .story-text {
-    font-family: 'Crimson Text', Georgia, serif;
-    font-size: 18.5px;
+    font-family: var(--font-body);
+    font-size: var(--size-body);
     line-height: 1.9;
 }
 
@@ -370,24 +409,44 @@ html[data-theme="light"] .header.vadi-active {
 }
 
 .node-year {
-    font-family: 'Special Elite', monospace;
-    font-size: 10.5px;
+    font-family: var(--font-label);
+    font-size: var(--size-label);
     color: var(--text-muted);
     letter-spacing: 0.8px;
 }
 
 .node-content h3 {
-    font-family: 'IM Fell English', Georgia, serif;
-    font-weight: 400;
+    font-family: var(--font-head);
+    font-weight: var(--weight-head);
     font-style: italic;
-    font-size: 19px;
+    font-size: var(--size-list);
     color: var(--text);
     letter-spacing: 0;
 }
 
+/* desktop timeline: keep each name and note on one line */
+@media (min-width: 701px) {
+    .node-content {
+        padding: 0;
+    }
+
+    .node-content h3,
+    .node-content p {
+        white-space: nowrap;
+    }
+}
+
+.node-content p {
+    font-size: 15px;
+}
+
+.node-sub {
+    font-size: 13px;
+}
+
 .node-content p,
 .node-sub {
-    font-family: 'Crimson Text', serif;
+    font-family: var(--font-body);
     color: var(--text-muted);
 }
 
@@ -432,8 +491,8 @@ html[data-theme="dark"] .video-item iframe {
 }
 
 .footer p {
-    font-family: 'Crimson Text', Georgia, serif;
-    font-size: 14px;
+    font-family: var(--font-body);
+    font-size: var(--size-small);
     color: var(--text-muted);
 }
 
@@ -473,9 +532,9 @@ html[data-theme="light"] .nav-logo::after {
 }
 
 .bento-card h3 {
-    font-family: 'IM Fell English', serif;
+    font-family: var(--font-head);
     font-style: italic;
-    font-weight: 400;
+    font-weight: var(--weight-head);
     color: var(--accent);
 }
 
@@ -492,21 +551,21 @@ html[data-theme="light"] .nav-logo::after {
 }
 
 .tool-name {
-    font-family: 'IM Fell English', Georgia, serif;
+    font-family: var(--font-head);
     font-style: normal;
-    font-weight: 400;
+    font-weight: var(--weight-head);
     text-transform: uppercase;
     letter-spacing: 1px;
 }
 
 .tool-category {
-    font-family: 'Special Elite', monospace;
+    font-family: var(--font-label);
     letter-spacing: 1.5px;
 }
 
 .tool-desc {
-    font-family: 'Crimson Text', serif;
-    font-size: 14.5px;
+    font-family: var(--font-body);
+    font-size: var(--size-small);
 }
 
 /* ---- LOADER SPINNER ---- */
@@ -662,7 +721,12 @@ html[data-theme="dark"] .ink-drop {
 /* ---- TABLET NAV: keep all links on one line ---- */
 @media (min-width: 701px) and (max-width: 820px) {
     .nav-links ul li {
-        padding: 8px 9px;
+        padding: 8px 7px;
+    }
+
+    .nav-item {
+        font-size: 15px;
+        letter-spacing: 0;
     }
 }
 

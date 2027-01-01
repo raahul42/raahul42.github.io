@@ -34,7 +34,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap"
+        href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
@@ -98,9 +98,9 @@
         .contact-close:hover { opacity: 1; }
 
         .contact-modal-title {
-            font-family: 'IM Fell English', Georgia, serif;
+            font-family: var(--font-head);
             font-size: 28px;
-            font-weight: 400;
+            font-weight: var(--weight-head);
             font-style: italic;
             color: var(--text);
             margin-bottom: 28px;
@@ -112,8 +112,8 @@
 
         .contact-field label {
             display: block;
-            font-family: 'Special Elite', monospace;
-            font-size: 11px;
+            font-family: var(--font-label);
+            font-size: var(--size-label);
             letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--accent);
@@ -127,8 +127,8 @@
             border: none;
             border-bottom: 1px solid var(--card-border);
             padding: 6px 0 8px;
-            font-family: 'Crimson Text', serif;
-            font-size: 18px;
+            font-family: var(--font-body);
+            font-size: var(--size-body);
             color: var(--text);
             outline: none;
             transition: border-color 0.2s;
@@ -163,22 +163,22 @@
         }
 
         .contact-success-title {
-            font-family: 'IM Fell English', Georgia, serif;
-            font-size: 24px;
+            font-family: var(--font-head);
+            font-size: var(--size-item);
             font-style: italic;
             color: var(--text);
             margin-bottom: 10px;
         }
 
         .contact-success-note {
-            font-family: 'Crimson Text', serif;
-            font-size: 17px;
+            font-family: var(--font-body);
+            font-size: var(--size-body);
             color: var(--text-muted);
         }
 
         .contact-error {
-            font-family: 'Crimson Text', serif;
-            font-size: 15px;
+            font-family: var(--font-body);
+            font-size: var(--size-small);
             color: #c0392b;
             margin-top: 10px;
             text-align: center;
@@ -278,7 +278,7 @@
                 <div class="node-content">
                     <span class="node-year">2024 – present</span>
                     <h3>Data Scientist</h3>
-                    <p><a href="#home" onclick="event.preventDefault(); document.getElementById('home').scrollIntoView({behavior:'smooth'}); setTimeout(openReferralModal, 600);" style="font-family:'Crimson Text',serif;font-size:15px;color:var(--accent);text-decoration:none;cursor:pointer;white-space:nowrap;">(get a job referral)</a></p>
+                    <p><a href="#home" onclick="event.preventDefault(); document.getElementById('home').scrollIntoView({behavior:'smooth'}); setTimeout(openReferralModal, 600);" style="font-family:var(--font-body);font-size:var(--size-small);color:var(--accent);text-decoration:none;cursor:pointer;white-space:nowrap;">(get a job referral)</a></p>
                 </div>
             </div>
             <div class="journey-line"></div>

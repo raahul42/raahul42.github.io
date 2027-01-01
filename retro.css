@@ -9,7 +9,10 @@
    body  = paragraphs and small notes
    label = short typewriter labels, years, buttons
    IM Fell English has only small old-style digits. "Inked Figures" gives it
-   digits as tall as its capitals (used for 0-9 and % only). */
+   digits as tall as its capitals (used for 0-9 and % only).
+   italic = the same uses in italics. "Inked Italic" is our own alphabet: it leans
+           half as much as the Fell italic, has more room between letters, and
+           clearer h, k, p, s, v, w, x and z. Details: fonts/README.txt */
 @font-face {
     font-family: 'Inked Figures';
     src: url('fonts/inked-figures.woff2') format('woff2');
@@ -19,15 +22,15 @@
 }
 
 @font-face {
-    font-family: 'Inked Figures';
-    src: url('fonts/inked-figures-italic.woff2') format('woff2');
+    font-family: 'Inked Italic';
+    src: url('fonts/inked-italic.woff2') format('woff2');
     font-style: italic;
     font-display: swap;
-    unicode-range: U+0025, U+0030-0039;
 }
 
 :root {
     --font-head: 'Inked Figures', 'IM Fell English', Georgia, serif;
+    --font-italic: 'Inked Italic', 'IM Fell English', Georgia, serif;
     --font-body: 'Crimson Text', Georgia, serif;
     --font-label: 'Special Elite', 'Courier New', monospace;
     --weight-head: 400;
@@ -70,6 +73,11 @@ html[data-theme="dark"] {
     --gradient: linear-gradient(135deg, #c47a2c, #8b6914);
 }
 
+
+/* dark theme on a Mac: light italics look swollen without this */
+html[data-theme="dark"] :is(h1, .section-title, .node-content h3, .fascinated-quote, .history-text, .ai-body h2, .finance-works > h2, .finance-allocation > h2, .work-card h3, .work-card .rule) {
+    -webkit-font-smoothing: antialiased;
+}
 
 /* ---- PAPER GRAIN OVERLAY ---- */
 body::after {
@@ -204,11 +212,11 @@ html[data-theme="light"] .header.vadi-active {
 }
 
 .text-box h1 {
-    font-family: var(--font-head);
+    font-family: var(--font-italic);
     font-size: clamp(44px, 7.6vw, 78px);
     font-weight: var(--weight-head);
     font-style: italic;
-    letter-spacing: -1px;
+    letter-spacing: 0;
     color: var(--text);
 }
 
@@ -312,11 +320,11 @@ html[data-theme="light"] .header.vadi-active {
 
 /* ---- ABOUT SECTION ---- */
 .section-title {
-    font-family: var(--font-head);
+    font-family: var(--font-italic);
     font-size: var(--size-section);
     font-weight: var(--weight-head);
     font-style: italic;
-    letter-spacing: -0.5px;
+    letter-spacing: 0;
     color: var(--text);
 }
 
@@ -369,7 +377,7 @@ html[data-theme="light"] .header.vadi-active {
 }
 
 .node-content h3 {
-    font-family: var(--font-head);
+    font-family: var(--font-italic);
     font-weight: var(--weight-head);
     font-style: italic;
     font-size: var(--size-list);
@@ -485,7 +493,7 @@ html[data-theme="light"] .nav-logo::after {
 }
 
 .bento-card h3 {
-    font-family: var(--font-head);
+    font-family: var(--font-italic);
     font-style: italic;
     font-weight: var(--weight-head);
     color: var(--accent);

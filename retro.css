@@ -23,7 +23,7 @@
 
 @font-face {
     font-family: 'Inked Italic';
-    src: url('fonts/inked-italic.woff2') format('woff2');
+    src: url('fonts/inked-italic.woff2?v=2') format('woff2');
     font-style: italic;
     font-display: swap;
 }

@@ -282,9 +282,14 @@
             <li><a href="/#home" class="nav-item">Home</a></li>
             <li><a href="/#about" class="nav-item">About</a></li>
             <li><a href="/now" class="nav-item active">Now</a></li>
-            <li><a href="/privacy" class="nav-item">Privacy</a></li>
-            <li><a href="/finance" class="nav-item">Finance</a></li>
-            <li><a href="/ai" class="nav-item">AI</a></li>
+            <li class="dropdown">
+                <button type="button" class="nav-item dropdown-trigger" aria-expanded="false" aria-controls="musingsNav">Musings<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                <div class="dropdown-menu" id="musingsNav">
+                    <a href="/finance">Finance</a>
+                    <a href="/ai">AI</a>
+                    <a href="/privacy">Privacy</a>
+                </div>
+            </li>
             <li><a href="https://www.youtube.com/c/raahul42" target="_blank" rel="noopener noreferrer" class="nav-item">YouTube</a></li>
         </ul>
     </div>
@@ -400,6 +405,7 @@
     <p>Made with <i class="fa-solid fa-heart"></i> by myself &copy; <span id="year"></span></p>
 </footer>
 
+<script src="../dropdown.js"></script>
 <script>
     window.addEventListener('load', () => {
         setTimeout(() => {
@@ -410,7 +416,7 @@
 
     const navLinks = document.getElementById("navLinks");
     function showMenu() { navLinks.style.right = "0"; }
-    function HideMenu() { navLinks.style.right = "-280px"; document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open')); }
+    function HideMenu() { navLinks.style.right = "-280px"; closeDropdowns(); }
 
     document.addEventListener('click', function(e) {
         if (navLinks.style.right === '0px' &&
@@ -420,18 +426,9 @@
         }
     });
 
-    document.querySelectorAll('#navLinks a:not(.dropdown-trigger)').forEach(link => {
+    document.querySelectorAll('#navLinks a').forEach(link => {
         link.addEventListener('click', function() {
             if (window.innerWidth <= 700) HideMenu();
-        });
-    });
-
-    document.querySelectorAll('.dropdown-trigger').forEach(trigger => {
-        trigger.addEventListener('click', function(e) {
-            if (window.innerWidth <= 700) {
-                e.preventDefault();
-                this.closest('.nav-dropdown').classList.toggle('open');
-            }
         });
     });
 

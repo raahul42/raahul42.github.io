@@ -9,8 +9,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet" class="late-css" media="print" onload="this.media='all'" fetchpriority="high">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" class="late-css" media="print" onload="this.media='all'" fetchpriority="high">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../retro.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
@@ -378,7 +378,7 @@
         <p>I recently (March 2025) developed an interest in personal finance, <a href="https://www.youtube.com/watch?v=i30jbbk7yoQ&list=PLUl4u3cNGP62KS2YhlASvGBxxL8HgB11p" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none;">public finance</a>, investing, and other finance bro topics.</p>
         <p>This page is for that. Still building it.</p>
         <span class="wip-note">- work in progress -</span>
-        <img src="../images/finance_construction.png" alt="Building wealth illustration" class="finance-illustration">
+        <img src="../images/finance_construction.webp" width="1024" height="1024" alt="Building wealth illustration" class="finance-illustration">
     </section>
 
     <section class="finance-allocation" id="allocation">
@@ -416,12 +416,18 @@
 
 <script src="../dropdown.js"></script>
 <script>
-    window.addEventListener('load', () => {
-        setTimeout(() => {
-            document.getElementById('loader').classList.add('hidden');
-            document.body.classList.remove('loading');
-        }, 500);
-    });
+    // Show the page as soon as its text fonts are in, and after 1.5 seconds at most.
+    // It never waits for pictures, videos or other sites.
+    const TEXT_FONTS = ['16px "Crimson Text"', '600 16px "Crimson Text"', '16px "IM Fell English"', '16px "Inked Figures"', 'italic 16px "Inked Italic"', '16px "Special Elite"'];
+    function showPage() {
+        document.getElementById('loader').classList.add('hidden');
+        document.body.classList.remove('loading');
+    }
+    Promise.all([...document.querySelectorAll('.late-css')].map(link => link.media === 'all' || new Promise(done => {
+        link.addEventListener('load', done);
+        link.addEventListener('error', done);
+    }))).then(() => Promise.all(TEXT_FONTS.map(font => document.fonts.load(font, 'a0')))).then(showPage, showPage);
+    setTimeout(showPage, 1500);
 
     document.getElementById('year').textContent = new Date().getFullYear();
 

@@ -547,7 +547,7 @@ html[data-theme="light"] .nav-logo::after {
     max-height: 450px;
     min-width: 200px;
     min-height: 200px;
-    background-image: url('images/ink-splash.png');
+    background-image: url('images/ink-splash.webp');
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -657,7 +657,7 @@ section#about {
 
 .ink-drop {
     position: absolute;
-    background-image: url('images/ink-splash.png');
+    background-image: url('images/ink-splash.webp');
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
